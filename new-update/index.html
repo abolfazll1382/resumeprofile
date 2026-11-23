@@ -1,0 +1,317 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>رزومه ابوالفضل خالقی</title>
+<script>(function () { var r = document.documentElement; r.lang = 'fa'; r.dir = 'rtl'; r.classList.add('js'); })();</script>
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/vendor/lenis.min.js" defer></script>
+<script src="js/site.js" defer></script>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "ابوالفضل خالقی",
+    "alternateName": "Abolfazl Khaleghi",
+    "jobTitle": "توسعه‌دهنده بک‌اند",
+    "sameAs": ["https://github.com/abolfazll1382"],
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "دانشگاه قم" },
+    "address": { "@type": "PostalAddress", "addressLocality": "قم", "addressCountry": "IR" }
+  }
+  </script>
+
+<div id="top" lang="fa" dir="rtl">
+  <a class="skip" href="#main">پرش به محتوا</a>
+
+  <!-- دیوار چوب سوخته. Drawn entirely by CSS (see "The wall" in css/styles.css). -->
+  <div class="wall" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="mark" href="#top" aria-label="ابوالفضل خالقی، بازگشت به بالای صفحه">AK</a>
+      <nav aria-label="منوی اصلی">
+        <ul class="nav__links">
+          <li><a href="#work">پروژه‌ها</a></li>
+          <li><a href="#experience" data-also="education">سوابق</a></li>
+          <li><a href="#about" data-also="skills">درباره</a></li>
+          <li><a href="#contact">ارتباط</a></li>
+        </ul>
+      </nav>
+      <div class="nav__end">
+        <a class="lang" href="en/index.html" lang="en" hreflang="en">English</a>
+        <a class="btn btn--small nav__cta" href="assets/Abolfazl-Khaleghi-Resume-FA.pdf" download="Abolfazl-Khaleghi-Resume-FA.pdf" data-pdf>دانلود رزومه</a>
+      </div>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================================================== HERO -->
+    <section class="hero" aria-labelledby="name">
+      <div class="container planks hero__grid">
+        <p class="hero__status rise" style="--i:0"><span class="dot" aria-hidden="true"></span>آماده همکاری در موقعیت‌های بک‌اند</p><!-- EDIT: or delete this line -->
+
+        <h1 class="hero__name rise" id="name" style="--i:1"><span>ابوالفضل</span> <span>خالقی</span></h1>
+
+        <!-- EDIT (optional): a photo. Delete this comment mark-up pair and see README, "Add your photo".
+        <figure class="hero__portrait rise" style="--i:2">
+          <img src="assets/img/portrait.jpg" width="800" height="1000" alt="عکس ابوالفضل خالقی" fetchpriority="high">
+        </figure>
+        -->
+
+        <p class="hero__role rise" style="--i:2">توسعه‌دهنده بک‌اند (<bdi lang="en">Python / Django</bdi>)، قم</p>
+        <p class="hero__lead rise" style="--i:3">وب‌اپلیکیشن‌ها و API‌های بک‌اند با پایتون و Django، و اتصال مدل‌های هوش مصنوعی به نرم‌افزارهای کاربردی.</p>
+
+        <div class="hero__actions rise" style="--i:4">
+          <a class="btn btn--primary" href="assets/Abolfazl-Khaleghi-Resume-FA.pdf" download="Abolfazl-Khaleghi-Resume-FA.pdf" data-pdf>دانلود رزومه (PDF)</a>
+          <a class="btn" href="#work">مشاهده پروژه‌ها</a>
+        </div>
+
+        <ul class="hero__links rise" style="--i:5">
+          <li><a href="https://github.com/abolfazll1382">GitHub</a></li>
+          <li><a href="mailto:a.khaleghi1382@gmail.com">ایمیل</a></li>
+        </ul>
+
+        <a class="hero__cue" href="#work" aria-hidden="true" tabindex="-1"><span>اسکرول</span><i></i></a>
+      </div>
+    </section>
+
+    <!-- ===================================================== WORK -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="container planks">
+        <h2 class="section__title" id="work-title">پروژه‌های منتخب</h2>
+        <p class="section__note">سه پروژه از GitHub که دو تای آن‌ها هنوز در حال توسعه است. عنوان هر پروژه به کد منبع آن می‌رود.</p>
+
+        <!-- Each <article> is one project. work--wide takes 8 planks and work--narrow 4 on desktop, so they pair up. -->
+        <article class="work work--wide">
+          <div class="work__media">
+            <img src="assets/img/project-warehouse-fa.webp" width="1600" height="1000" loading="lazy" decoding="async"
+                 alt="نمودار معماری: داشبورد مدیریتی و بخش فروشگاهی به ViewSetهای DRF وصل می‌شوند، سپس Serializerها و بعد لایه Service که منطق کسب‌وکار (به‌روزرسانی موجودی و مدیریت OTP) را نگه می‌دارد، و در نهایت PostgreSQL. همه چیز داخل Docker است و سطوح دسترسی مدیریت و کارمندان جدا هستند.">
+          </div>
+          <div class="work__body">
+            <h3 class="work__title"><a href="https://github.com/abolfazll1382/warehouse">سامانه مدیریت انبار و فروش (ERP)</a></h3>
+            <p class="work__text">پیاده‌سازی معماری Service Layer جهت جداسازی منطق کسب‌وکار (به‌روزرسانی موجودی، مدیریت OTP) از لایه APIs و Serializers. توسعه اندپوینت‌های CRUD با ViewSetهای DRF، پیاده‌سازی سطوح دسترسی مبتنی بر نقش (مدیریت و کارمندان) و نگارش تست‌های بک‌اند. طراحی پایگاه داده با PostgreSQL و کانتینرسازی پروژه با Docker همراه با داشبورد مدیریتی و بخش فروشگاهی.</p>
+            <ul class="work__tags"><li class="work__flag">در حال توسعه</li><li>Service Layer</li><li>DRF</li><li>PostgreSQL</li><li>Docker</li></ul>
+            <p class="work__repo"><bdi dir="ltr">abolfazll1382/<wbr>warehouse</bdi></p>
+          </div>
+        </article>
+
+        <article class="work work--narrow">
+          <div class="work__media">
+            <img src="assets/img/project-service-fa.webp" width="800" height="1000" loading="lazy" decoding="async"
+                 alt="نمودار معماری: دو بخش جدا برای کارمندان و مشتریان، هر کدام با سطوح دسترسی خودش، روی یک لایه Services که منطق کسب‌وکار را نگه می‌دارد. تنظیمات هر محیط جدا است، رابط دوزبانه است و بک‌اند تست دارد.">
+          </div>
+          <div class="work__body">
+            <h3 class="work__title"><a href="https://github.com/abolfazll1382/service_management_system">سیستم مدیریت خدمات و سرویس‌دهی</a></h3>
+            <p class="work__text">طراحی بک‌اند ماژوالر با تفکیک تنظیمات محیطی، لایه Services برای مدیریت منطق کسب‌وکار و پشتیبانی دوزبانه. پیاده‌سازی دو بخش مجزا (کارمندان و مشتریان) با سیستم سطوح دسترسی و مجوزهای تفکیک‌شده (Permissions) و تست‌نویسی در بک‌اند.</p>
+            <ul class="work__tags"><li class="work__flag">در حال توسعه</li><li>Services</li><li>Permissions</li><li>دوزبانه</li></ul>
+            <p class="work__repo"><bdi dir="ltr">abolfazll1382/<wbr>service_<wbr>management_<wbr>system</bdi></p>
+          </div>
+        </article>
+
+        <article class="work work--narrow">
+          <div class="work__media">
+            <img src="assets/img/project-speech-fa.webp" width="800" height="1000" loading="lazy" decoding="async"
+                 alt="نمودار: فایل صوتی وارد یک میکروسرویس Django می‌شود، مدل Voxtral-Small با PyTorch و Transformers آن را پردازش می‌کند و متن خروجی می‌دهد. مدل‌های Whisper، Qwen، NVIDIA NeMo و NexaAI از نظر دقت و سرعت مقایسه شده‌اند.">
+          </div>
+          <div class="work__body">
+            <h3 class="work__title"><a href="https://github.com/abolfazll1382/voxtral-model">میکروسرویس تبدیل صوت به متن با Django</a></h3>
+            <p class="work__text">طراحی و پیاده‌سازی میکروسرویس پردازش صوت با پایتون و Django و یکپارچه‌سازی مدل MistralAI Voxtral-Small. به‌کارگیری کتابخانه‌های PyTorch و Transformers و بنچمارک مدل‌های Whisper، Qwen، NVIDIA NeMo و NexaAI جهت مقایسه دقت و عملکرد.</p>
+            <ul class="work__tags"><li>Django</li><li>PyTorch</li><li>Transformers</li><li>Voxtral</li></ul>
+            <p class="work__repo"><bdi dir="ltr">abolfazll1382/<wbr>voxtral-<wbr>model</bdi></p>
+          </div>
+        </article>
+
+        <article class="work work--wide work--cta">
+          <div class="work__media">
+            <h3 class="work__title"><a href="https://github.com/abolfazll1382">همه پروژه‌ها در GitHub</a></h3>
+            <p class="work__handle"><bdi dir="ltr">github.com/abolfazll1382</bdi></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================== EXPERIENCE -->
+    <section class="section" id="experience" aria-labelledby="exp-title">
+      <div class="container planks">
+        <h2 class="section__title" id="exp-title">سوابق کاری و کارآموزی</h2>
+      </div>
+
+      <!-- Newest first. role--current gives the newest one the glowing dot. -->
+      <ol class="roles container">
+        <li class="role planks role--current">
+          <p class="role__when">آذر تا بهمن ۱۴۰۴<span>قم</span></p>
+          <div class="role__body">
+            <h3 class="role__title">کارآموز بک‌اند و هوش مصنوعی</h3>
+            <p class="role__org">شرکت فکور صنعت</p>
+            <ul class="role__list">
+              <li>مشارکت در پیاده‌سازی ابزار تحلیل داده هوشمند با اتصال مدل‌های زبانی محلی (Ollama) به پایگاه داده جهت پردازش خودکار کوئری‌ها و تولید گزارش‌های مدیریتی.</li>
+              <li>همکاری در طراحی و توسعه بک‌اند سامانه مدیریت منابع انسانی (HR) شامل ماژول مدیریت وظایف (Task Management) و ثبت گزارش عملکرد روزانه کارکنان.</li>
+              <li>مشارکت در توسعه ماژول‌های انبارداری و مالی (ردیابی موجودی، محاسبه سود و زیان P/L و پیاده‌سازی ماژول پیش‌بینی تقاضا).</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="role planks">
+          <p class="role__when">شهریور تا آذر ۱۴۰۴<span>قم</span></p>
+          <div class="role__body">
+            <h3 class="role__title">کارآموز هوش مصنوعی (پردازش صوت)</h3>
+            <p class="role__org">مرکز تحقیقات کامپیوتری علوم اسلامی نور</p>
+            <ul class="role__list">
+              <li>تحقیق و توسعه (R&amp;D) بر روی مدل‌های تشخیص گفتار (ASR) شامل Whisper، NVIDIA NeMo و Mistral Voxtral جهت تبدیل فایل‌های صوتی فارسی به متن.</li>
+              <li>بهینه‌سازی و تنظیم پارامترهای مدل‌ها (Fine-tuning) برای بهبود دقت تشخیص روی زبان فارسی (۷۰ تا ۸۰ درصد روی صوت‌های کوتاه) و کاهش زمان پردازش.</li>
+              <li>ساخت نمونه اولیه (Prototype) محصول برای کسب‌وکارهای خرد جهت مدیریت هوشمند پیام‌های صوتی مشتریان.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="role planks">
+          <p class="role__when">اردیبهشت تا تیر ۱۴۰۴<span>قم</span></p>
+          <div class="role__body">
+            <h3 class="role__title">کارآموز توسعه وب (Django)</h3>
+            <p class="role__org">پژوهشگاه علوم و فرهنگ اسلامی</p>
+            <ul class="role__list">
+              <li>طراحی و پیاده‌سازی وب‌اپلیکیشن مدیریت آموزشی با فریم‌ورک Django جهت جایگزینی فرآیندهای دستی و کاهش خطای انسانی.</li>
+              <li>طراحی پایگاه داده رابطه‌ای، پیاده‌سازی روابط چندبه‌چند و کلیدهای خارجی با Django ORM و بهینه‌سازی کوئری‌ها برای دسترسی سریع به اطلاعات اساتید، دروس و جلسات.</li>
+              <li>توسعه RESTful APIs با <bdi lang="en">Django REST Framework (DRF)</bdi> و پیاده‌سازی رابط کاربری دوزبانه (فارسی/انگلیسی) با تم روشن و تاریک.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===================================================== EDUCATION -->
+    <section class="section" id="education" aria-labelledby="edu-title">
+      <div class="container planks">
+        <h2 class="section__title" id="edu-title">تحصیلات، گواهینامه و زبان</h2>
+      </div>
+
+      <ol class="roles container">
+        <li class="role planks">
+          <p class="role__when">مهر ۱۴۰۱ تا خرداد ۱۴۰۵</p>
+          <div class="role__body">
+            <h3 class="role__title">کارشناسی علم اطلاعات و دانش‌شناسی (گرایش علم داده)</h3>
+            <p class="role__org">دانشگاه قم</p>
+          </div>
+        </li>
+
+        <li class="role planks">
+          <p class="role__when">اسفند ۱۴۰۴</p>
+          <div class="role__body">
+            <h3 class="role__title">دوره پایتون پیشرفته</h3>
+            <p class="role__org">جهاد دانشگاهی</p>
+            <p class="role__link"><a href="https://jdrouyesh.ir/mycertificate/5967813">مشاهده گواهینامه</a></p>
+          </div>
+        </li>
+
+        <li class="role planks">
+          <p class="role__when">زبان</p>
+          <div class="role__body">
+            <h3 class="role__title">زبان انگلیسی: متوسط</h3>
+            <ul class="role__list">
+              <li>درک مطلب و مطالعه داکیومنت فنی: خوب</li>
+              <li>مکالمه: متوسط</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===================================================== ABOUT -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container planks">
+        <h2 class="section__title" id="about-title">درباره من</h2>
+
+        <div class="about__bio">
+          <p class="about__lead ignite">توسعه‌دهنده بک‌اند با تجربه عملی در طراحی و پیاده‌سازی وب‌اپلیکیشن‌ها و RESTful APIها با پایتون، Django و PostgreSQL.</p>
+          <p class="about__more">مسلط به یکپارچه‌سازی مدل‌های هوش مصنوعی (LLMs و سیستم‌های تبدیل گفتار به متن) با نرم‌افزارهای کاربردی جهت خودکارسازی فرآیندها. علاقه‌مند به طراحی معماری تمیز (Service Layer)، بهینه‌سازی کوئری‌ها و همکاری در تیم‌های چابک.</p>
+        </div>
+
+        <dl class="facts">
+          <div>
+            <dt>محل سکونت</dt>
+            <dd>قم<span class="facts__clock" data-clock="Asia/Tehran" hidden> · ساعت محلی <time></time></span></dd>
+          </div>
+          <div>
+            <dt>سربازی</dt>
+            <dd>پایان خدمت</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===================================================== SKILLS -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container planks">
+        <h2 class="section__title" id="skills-title">مهارت‌های فنی</h2>
+
+        <div class="skills__group">
+          <h3 class="skills__name">بک‌اند و فریم‌ورک‌ها</h3>
+          <ul class="skills__list">
+            <li><bdi lang="en">Python</bdi></li>
+            <li><bdi lang="en">Django</bdi></li>
+            <li><bdi lang="en">Django REST Framework (DRF)</bdi></li>
+            <li><bdi lang="en">RESTful APIs</bdi></li>
+            <li><bdi lang="en">Service Layer</bdi></li>
+          </ul>
+        </div>
+        <div class="skills__group">
+          <h3 class="skills__name">پایگاه داده و ابزارها</h3>
+          <ul class="skills__list">
+            <li><bdi lang="en">PostgreSQL</bdi></li>
+            <li><bdi lang="en">MySQL</bdi></li>
+            <li><bdi lang="en">SQL Server</bdi></li>
+            <li><bdi lang="en">Git</bdi></li>
+            <li><bdi lang="en">Docker</bdi></li>
+          </ul>
+        </div>
+        <div class="skills__group">
+          <h3 class="skills__name">هوش مصنوعی و داده</h3>
+          <ul class="skills__list">
+            <li><bdi lang="en">LLM Integration (Ollama)</bdi></li>
+            <li><bdi lang="en">ASR (Whisper, NeMo, Voxtral)</bdi></li>
+            <li><bdi lang="en">PyTorch</bdi></li>
+            <li><bdi lang="en">Transformers</bdi></li>
+          </ul>
+        </div>
+        <div class="skills__group">
+          <h3 class="skills__name">فرانت‌اند (آشنایی)</h3>
+          <ul class="skills__list">
+            <li><bdi lang="en">HTML5</bdi></li>
+            <li><bdi lang="en">CSS3</bdi></li>
+            <li><bdi lang="en">JavaScript</bdi></li>
+            <li><bdi lang="en">React.js</bdi> (مقدماتی)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== CONTACT -->
+    <section class="section section--last" id="contact" aria-labelledby="contact-title">
+      <div class="container planks">
+        <h2 class="section__title" id="contact-title">ارتباط با من</h2>
+        <p class="section__note">سریع‌ترین راه ارتباط با من، ایمیل است.</p>
+
+        <p class="contact__mail"><a href="mailto:a.khaleghi1382@gmail.com"><bdi dir="ltr">a.khaleghi1382@<wbr>gmail.com</bdi></a></p>
+
+        <div class="contact__actions">
+          <button class="btn" type="button" data-copy="a.khaleghi1382@gmail.com" data-done="ایمیل کپی شد" data-fail="کپی نشد. ایمیل انتخاب شد، با Ctrl+C آن را کپی کنید.">کپی ایمیل</button>
+          <a class="btn btn--primary" href="assets/Abolfazl-Khaleghi-Resume-FA.pdf" download="Abolfazl-Khaleghi-Resume-FA.pdf" data-pdf>دانلود رزومه (PDF)</a>
+          <a class="btn" href="assets/Abolfazl-Khaleghi-Resume-FA-print.pdf" download="Abolfazl-Khaleghi-Resume-FA-print.pdf" data-pdf>نسخه چاپی (PDF سفید)</a>
+        </div>
+
+        <ul class="contact__links">
+          <li><a href="https://github.com/abolfazll1382">GitHub</a></li>
+        </ul>
+        <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span data-year>۱۴۰۵</span> ابوالفضل خالقی</p>
+      <p>ساخته‌شده با HTML، CSS و کمی JavaScript؛ بدون ردیاب.</p>
+    </div>
+  </footer>
+</div>
+
+</body></html>

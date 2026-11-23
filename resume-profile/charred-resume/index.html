@@ -1,0 +1,308 @@
+<!doctype html>
+<!--
+  CHARRED RESUME, starter template
+  Everything on this page is placeholder content. Search for "EDIT:" to find the parts to change.
+  Images: assets/img/portrait.svg and assets/img/project-*.svg are placeholders too.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noor Calder, Software engineer in Lisbon</title><!-- EDIT: name and role -->
+  <meta name="description" content="Noor Calder is a software engineer in Lisbon who builds fast, readable web interfaces and the services behind them. Projects, experience and contact details."><!-- EDIT -->
+  <meta name="theme-color" content="#131211">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Link previews (LinkedIn, Slack, iMessage). Add an og:image with a full https:// address once the site has a domain. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Noor Calder, Software engineer in Lisbon"><!-- EDIT -->
+  <meta property="og:description" content="Fast, readable web interfaces and the services behind them. Projects, experience and contact details."><!-- EDIT -->
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/img/charred-wood.webp" as="image" type="image/webp">
+
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/site.js" defer></script>
+
+  <!-- Helps search engines understand the page. EDIT: name, job title, links, city. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Noor Calder",
+    "jobTitle": "Software engineer",
+    "sameAs": ["https://github.com/your-username", "https://www.linkedin.com/in/your-username"],
+    "address": { "@type": "PostalAddress", "addressLocality": "Lisbon", "addressCountry": "PT" }
+  }
+  </script>
+</head>
+
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- The charred wall. Drawn entirely by CSS (see "The wall" in css/styles.css). -->
+  <div class="wall" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="mark" href="#top" aria-label="Noor Calder, back to the top">NC</a><!-- EDIT: initials -->
+      <nav aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--small nav__cta" href="assets/resume.pdf" download>Résumé</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================================================== HERO -->
+    <section class="hero" aria-labelledby="name">
+      <div class="container planks hero__grid">
+        <p class="hero__status rise" style="--i:0"><span class="dot" aria-hidden="true"></span>Open to roles from January 2027</p><!-- EDIT -->
+
+        <h1 class="hero__name rise" id="name" style="--i:1"><span>Noor</span> <span>Calder</span></h1><!-- EDIT: first and last name -->
+
+        <figure class="hero__portrait rise" style="--i:2">
+          <!-- EDIT: replace with your photo. 4:5 portrait works best, about 800 x 1000 px. -->
+          <img src="assets/img/portrait.svg" width="800" height="1000" alt="Portrait of Noor Calder" fetchpriority="high">
+        </figure>
+
+        <p class="hero__role rise" style="--i:2">Software engineer in Lisbon</p><!-- EDIT -->
+        <p class="hero__lead rise" style="--i:3">I build web interfaces that stay fast and readable as they grow, and the services that feed them.</p><!-- EDIT -->
+
+        <div class="hero__actions rise" style="--i:4">
+          <a class="btn btn--primary" href="assets/resume.pdf" download>Download résumé</a>
+          <a class="btn btn--ghost" href="#work">See my work</a>
+        </div>
+
+        <ul class="hero__links rise" style="--i:5"><!-- EDIT: your real links -->
+          <li><a href="https://github.com/your-username">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/your-username">LinkedIn</a></li>
+          <li><a href="mailto:hello@example.com">Email</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================== WORK -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="container planks">
+        <h2 class="section__title" id="work-title">Selected work</h2>
+        <p class="section__note">Four projects I built and still maintain. The title of each one opens its source code.</p><!-- EDIT -->
+
+        <!--
+          EDIT: one <article> per project.
+          work--wide takes eight planks and work--narrow takes four on desktop.
+          Put a screenshot in assets/img/ and change the <img src>. 1600 x 1000 px suits wide cards, 800 x 1000 px suits narrow ones.
+        -->
+        <article class="work work--wide">
+          <div class="work__media">
+            <img src="assets/img/project-kiln.svg" width="1600" height="1000" loading="lazy" decoding="async"
+                 alt="Kiln's terminal output next to a bar chart: a cold CI run drops from 14 minutes to under 3.">
+          </div>
+          <div class="work__body">
+            <h3 class="work__title"><a href="https://github.com/your-username/kiln">Kiln</a></h3>
+            <p class="work__text">A build cache for monorepos. It hashes every task's inputs and shares the results across branches, which took our cold CI runs from 14 minutes to under 3.</p>
+            <ul class="work__tags"><li>TypeScript</li><li>Rust</li><li>SQLite</li></ul>
+            <p class="work__links"><a href="https://example.com/kiln/docs">Documentation</a></p>
+          </div>
+        </article>
+
+        <article class="work work--narrow">
+          <div class="work__media">
+            <img src="assets/img/project-sable.svg" width="800" height="1000" loading="lazy" decoding="async"
+                 alt="Two phone screens from Sable: a list of notes and an open note marked as saved offline.">
+          </div>
+          <div class="work__body">
+            <h3 class="work__title"><a href="https://github.com/your-username/sable">Sable</a></h3>
+            <p class="work__text">An offline-first notes app. Everything lives on the device and syncs when a connection returns, with no account needed.</p>
+            <ul class="work__tags"><li>React</li><li>IndexedDB</li><li>Service workers</li></ul>
+            <p class="work__links"><a href="https://example.com/sable">Try it in the browser</a></p>
+          </div>
+        </article>
+
+        <article class="work work--narrow">
+          <div class="work__media">
+            <img src="assets/img/project-tessera.svg" width="800" height="1000" loading="lazy" decoding="async"
+                 alt="A grid of twelve color swatches, each labelled with its contrast rating.">
+          </div>
+          <div class="work__body">
+            <h3 class="work__title"><a href="https://github.com/your-username/tessera">Tessera</a></h3>
+            <p class="work__text">A color-palette editor that checks every pairing against WCAG contrast as you type, then exports design tokens for CSS and Figma.</p>
+            <ul class="work__tags"><li>Svelte</li><li>Web Workers</li><li>Vitest</li></ul>
+            <p class="work__links"><a href="https://example.com/tessera">Open the tool</a></p>
+          </div>
+        </article>
+
+        <article class="work work--wide">
+          <div class="work__media">
+            <img src="assets/img/project-ledgerline.svg" width="1600" height="1000" loading="lazy" decoding="async"
+                 alt="Ledgerline's dashboard: three summary figures, a balance chart for the last 90 days and a list of recent spending.">
+          </div>
+          <div class="work__body">
+            <h3 class="work__title"><a href="https://github.com/your-username/ledgerline">Ledgerline</a></h3>
+            <p class="work__text">A command-line ledger that reads bank exports and answers questions in plain English. It runs locally, so your data never leaves your machine.</p>
+            <ul class="work__tags"><li>Go</li><li>SQLite</li><li>Terminal UI</li></ul>
+            <p class="work__links"><a href="https://example.com/ledgerline/write-up">Read the write-up</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================== EXPERIENCE -->
+    <section class="section" id="experience" aria-labelledby="exp-title">
+      <div class="container planks">
+        <h2 class="section__title" id="exp-title">Experience</h2>
+      </div>
+
+      <!-- EDIT: newest first. Add role--current to the job you hold now. -->
+      <ol class="roles container">
+        <li class="role planks role--current">
+          <p class="role__when">2023 to present<span>Lisbon, hybrid</span></p>
+          <div class="role__body">
+            <h3 class="role__title">Senior Software Engineer</h3>
+            <p class="role__org">Fernhill</p>
+            <ul class="role__list">
+              <li>Led the move of a 400-component UI library to a typed, tokenised design system, now used by six product teams.</li>
+              <li>Cut median page load from 3.1 s to 1.2 s by splitting bundles and moving data fetching to the server.</li>
+              <li>Mentor four engineers and run the monthly front-end review.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="role planks">
+          <p class="role__when">2020 to 2023<span>Remote</span></p>
+          <div class="role__body">
+            <h3 class="role__title">Software Engineer</h3>
+            <p class="role__org">Brightloom</p>
+            <ul class="role__list">
+              <li>Built the self-serve onboarding flow that lifted activation from 31% to 44%.</li>
+              <li>Designed an event pipeline on Node and Postgres that handles 20 million events a day.</li>
+              <li>Introduced visual regression tests; incidents caused by UI changes fell by half.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="role planks">
+          <p class="role__when">2018 to 2020<span>Porto</span></p>
+          <div class="role__body">
+            <h3 class="role__title">Junior Developer</h3>
+            <p class="role__org">Studio Marlo</p>
+            <ul class="role__list">
+              <li>Shipped marketing sites and small web apps for more than 20 clients.</li>
+              <li>Wrote the component starter the studio still uses on every new project.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="role planks">
+          <p class="role__when">2014 to 2018<span>Porto</span></p>
+          <div class="role__body">
+            <h3 class="role__title">BSc Computer Science</h3>
+            <p class="role__org">University of Exampleton</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===================================================== ABOUT -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container planks">
+        <h2 class="section__title" id="about-title">About</h2>
+
+        <div class="about__bio"><!-- EDIT: your short bio -->
+          <p class="about__lead">I started out building websites for local shops and never stopped caring about the details people don't notice: how a page feels on a slow connection, whether a form works with a screen reader, what happens when the data is empty.</p>
+          <p class="about__more">These days I work across the stack, with a lean toward front-end architecture and developer tooling. I like small teams, decisions written down, and code the next person can change on a Friday afternoon.</p>
+        </div>
+
+        <dl class="facts"><!-- EDIT -->
+          <div>
+            <dt>Based in</dt>
+            <dd>Lisbon, Portugal<span class="facts__clock" data-clock="Europe/Lisbon" hidden> Local time <time></time></span></dd>
+          </div>
+          <div>
+            <dt>Languages</dt>
+            <dd>English, Portuguese, some Spanish</dd>
+          </div>
+          <div>
+            <dt>Away from the keyboard</dt>
+            <dd>Restoring old furniture and long-distance cycling</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===================================================== SKILLS -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container planks">
+        <h2 class="section__title" id="skills-title">Skills</h2>
+
+        <div class="skills__group"><!-- EDIT: groups and items -->
+          <h3 class="skills__name">Languages</h3>
+          <ul class="skills__list">
+            <li>TypeScript and JavaScript</li>
+            <li>Python</li>
+            <li>Go</li>
+            <li>SQL</li>
+            <li>Rust, learning</li>
+          </ul>
+        </div>
+        <div class="skills__group">
+          <h3 class="skills__name">Front end</h3>
+          <ul class="skills__list">
+            <li>React and Next.js</li>
+            <li>Svelte</li>
+            <li>CSS architecture</li>
+            <li>Accessibility, WCAG 2.2</li>
+            <li>Testing Library and Playwright</li>
+          </ul>
+        </div>
+        <div class="skills__group">
+          <h3 class="skills__name">Back end and tooling</h3>
+          <ul class="skills__list">
+            <li>Node.js</li>
+            <li>PostgreSQL</li>
+            <li>Docker</li>
+            <li>GitHub Actions</li>
+            <li>Observability</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== CONTACT -->
+    <section class="section section--last" id="contact" aria-labelledby="contact-title">
+      <div class="container planks">
+        <h2 class="section__title" id="contact-title">Contact</h2>
+        <p class="section__note">I'm looking for a full-time role starting in January 2027. Email is the quickest way to reach me.</p><!-- EDIT -->
+
+        <p class="contact__mail"><a href="mailto:hello@example.com">hello@example.com</a></p><!-- EDIT: your email, here and in data-copy below -->
+
+        <div class="contact__actions">
+          <button class="btn btn--ghost" type="button" data-copy="hello@example.com">Copy email</button>
+          <a class="btn btn--primary" href="assets/resume.pdf" download>Download résumé</a>
+        </div>
+
+        <ul class="contact__links"><!-- EDIT -->
+          <li><a href="https://github.com/your-username">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/your-username">LinkedIn</a></li>
+        </ul>
+        <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span data-year>2026</span> Noor Calder</p><!-- EDIT: name -->
+      <p>Plain HTML, CSS and a little JavaScript. No trackers.</p>
+    </div>
+  </footer>
+</body>
+</html>

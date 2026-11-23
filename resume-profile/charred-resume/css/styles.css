@@ -1,0 +1,557 @@
+/* ==========================================================================
+   Charred resume, starter template
+
+    1. Fonts            6. Hero               11. Skills
+    2. Tokens           7. Sections           12. Contact and footer
+    3. Base             8. Work               13. Motion
+    4. The wall         9. Experience         14. Print
+    5. Layout and nav  10. About
+
+   How the layout lines up with the wall: the wood image has 16 planks of equal
+   width. The page grid below is built from the same plank width (12 planks across
+   on desktop, 8 on tablet, 4 on phones), so every column edge sits on a seam.
+   ========================================================================== */
+
+
+/* 1. Fonts (self-hosted, SIL Open Font License) ---------------------------- */
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("../assets/fonts/newsreader-latin-opsz-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("../assets/fonts/newsreader-latin-ext-opsz-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../assets/fonts/instrument-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../assets/fonts/instrument-sans-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Lets the lamp radius on project images animate. Browsers without it just jump. */
+@property --r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+
+/* 2. Tokens ---------------------------------------------------------------- */
+
+:root {
+  color-scheme: dark;
+
+  /* THE WALL. Raise --wood-dim to make the wood darker, lower it to show more of the photo.
+     0 = the photo untouched, 1 = black. */
+  --wood-dim: 0.58;
+  --wood-dim-lit: 0.26;     /* how dark it stays right under the lamp (the cursor) */
+  --lamp-size: 38vmax;      /* how far the lamp reaches */
+  --wall-planks: 16;        /* planks across assets/img/charred-wood.webp */
+
+  /* Colour */
+  --char: #131211;
+  --ash: #e6e2d9;
+  --ash-dim: #aaa59b;
+  --ember: #d08c52;
+  --hairline: rgb(230 226 217 / 0.14);
+  --hairline-strong: rgb(230 226 217 / 0.32);
+
+  /* Type */
+  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Grid: one column = one plank. */
+  --gutter: clamp(16px, 4vw, 40px);
+  --max: 1200px;
+  --planks: 4;
+  --container: min(var(--max), 100% - 2 * var(--gutter));
+  --plank-w: calc(var(--container) / var(--planks));
+  --cell-pad: clamp(12px, 1.8vw, 22px);   /* space between a seam and the content inside it */
+
+  --nav-h: 64px;
+  --span-wide: 4;
+  --span-narrow: 4;
+}
+
+@media (min-width: 640px)  { :root { --planks: 8;  --span-wide: 8; --span-narrow: 4; } }
+@media (min-width: 1024px) { :root { --planks: 12; } }
+
+
+/* 3. Base ------------------------------------------------------------------ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--char);
+  color: var(--ash);
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 24px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: #45423d var(--char);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font: 400 1.0625rem/1.65 var(--sans);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* A soft dark halo keeps text readable where a bright grain line passes behind it. */
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.55);
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+button { font: inherit; }
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: rgb(230 226 217 / 0.4);
+  transition: text-decoration-color 0.2s, color 0.2s;
+}
+a:hover { text-decoration-color: var(--ember); }
+
+:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+::selection { background: rgb(208 140 82 / 0.4); color: #fff; text-shadow: none; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip {
+  position: fixed; top: 8px; left: 8px; z-index: 100;
+  padding: 0.6rem 1rem; background: var(--ash); color: #161514; border-radius: 2px;
+  text-decoration: none; font-weight: 600; text-shadow: none;
+  transform: translateY(-200%);
+}
+.skip:focus { transform: none; }
+
+
+/* 4. The wall --------------------------------------------------------------
+   A fixed layer behind everything. Layers, bottom to top:
+     the photo  ->  .wall::before (darkening + the lamp)  ->  .wall::after (vignette)
+   background-position 50% plus an even plank count keeps seams on the page grid. */
+
+.wall {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  pointer-events: none;
+  background: #100f0e url("../assets/img/charred-wood.webp") 50% 0 / calc(var(--wall-planks) * var(--plank-w)) auto repeat;
+}
+.wall::before,
+.wall::after { content: ""; position: absolute; inset: 0; }
+
+.wall::before {
+  background:
+    radial-gradient(var(--lamp-size) var(--lamp-size) at var(--lx, 72%) var(--ly, 24%),
+      rgb(255 228 196 / 0.07) 0%, transparent 70%),
+    radial-gradient(var(--lamp-size) var(--lamp-size) at var(--lx, 72%) var(--ly, 24%),
+      rgb(0 0 0 / var(--wood-dim-lit)) 0%, rgb(0 0 0 / var(--wood-dim)) 100%);
+}
+.wall::after {
+  background:
+    radial-gradient(130% 95% at 50% 35%, transparent 52%, rgb(0 0 0 / 0.5) 100%),
+    linear-gradient(to bottom, transparent 55%, rgb(0 0 0 / 0.3) 100%);
+}
+
+/* The wall fades up from black once the image has loaded (js/site.js adds .wall-ready). */
+.js .wall { opacity: 0; transition: opacity 2.4s cubic-bezier(0.2, 0.6, 0.2, 1) 0.1s; }
+.js.wall-ready .wall { opacity: 1; }
+
+
+/* 5. Layout and nav -------------------------------------------------------- */
+
+.container { width: var(--container); margin-inline: auto; }
+
+.planks { display: grid; grid-template-columns: repeat(var(--planks), minmax(0, 1fr)); }
+.planks > * { padding-inline: var(--cell-pad); }
+
+.nav {
+  position: sticky; top: 0; z-index: 20;
+  background: linear-gradient(to bottom, rgb(14 13 12 / 0.84), rgb(14 13 12 / 0.58));
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--hairline);
+}
+.nav__inner {
+  width: var(--container); height: var(--nav-h); margin-inline: auto;
+  padding-inline: var(--cell-pad);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.mark {
+  display: grid; place-items: center; width: 40px; height: 40px;
+  border: 1px solid var(--hairline-strong); border-radius: 2px;
+  font: 400 1.25rem/1 var(--serif); text-decoration: none; letter-spacing: 0.02em;
+  transition: border-color 0.2s;
+}
+.mark:hover { border-color: var(--ash); }
+.nav__links { display: flex; gap: clamp(0.75rem, 2.6vw, 2.25rem); }
+.nav__links a {
+  display: block; padding-block: 0.4rem;
+  font-size: 0.9375rem; font-weight: 500; text-decoration: none; color: var(--ash-dim);
+  box-shadow: inset 0 -1px 0 transparent; transition: color 0.2s, box-shadow 0.2s;
+}
+.nav__links a:hover { color: var(--ash); }
+.nav__links a[aria-current] { color: var(--ash); box-shadow: inset 0 -1px 0 var(--ash); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0.75rem 1.4rem;
+  font: 600 0.95rem/1 var(--sans); letter-spacing: 0.005em;
+  color: var(--ash); background: transparent;
+  border: 1px solid var(--hairline-strong); border-radius: 2px;
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.btn:hover { border-color: var(--ash); }
+.btn--primary { background: var(--ash); border-color: var(--ash); color: #161514; text-shadow: none; }
+.btn--primary:hover { background: #fff; border-color: #fff; }
+.btn--small { min-height: 40px; padding: 0.5rem 1rem; font-size: 0.875rem; }
+
+@media (max-width: 639px) { .nav__cta { display: none; } }
+@media (max-width: 359px) {            /* very small phones: keep all four links on one line */
+  .nav__links { gap: 0.7rem; }
+  .nav__links a { font-size: 0.8125rem; }
+  .mark { width: 34px; height: 34px; font-size: 1.1rem; }
+}
+
+
+/* 6. Hero ------------------------------------------------------------------ */
+
+/* The nav sits above the hero in the page flow, so the hero is one screen minus the nav.
+   It stops growing at 56rem so tall screens do not get a huge empty area above the name. */
+.hero {
+  min-height: min(calc(100vh - var(--nav-h) - 1px), 56rem);
+  min-height: min(calc(100svh - var(--nav-h) - 1px), 56rem);
+  display: flex; align-items: flex-end;
+  padding: clamp(2.5rem, 8vh, 4.5rem) 0 clamp(2.5rem, 7vh, 5rem);
+}
+.hero > .container { align-items: end; }
+
+/* Phones: four planks. Status, name, portrait, role, lead, buttons, links. */
+.hero__status   { grid-column: 1 / -1; grid-row: 1; margin-bottom: 1.75rem; font-size: 0.9375rem; color: var(--ash-dim); }
+.hero__name     { grid-column: 1 / -1; grid-row: 2; }
+.hero__portrait { grid-column: 3 / span 2; grid-row: 3; margin-block: 1.75rem 0.25rem; }
+.hero__role     { grid-column: 1 / -1; grid-row: 4; margin-top: 1.5rem; font-weight: 500; }
+.hero__lead     { grid-column: 1 / -1; grid-row: 5; margin-top: 0.75rem; }
+.hero__actions  { grid-column: 1 / -1; grid-row: 6; margin-top: 2rem; }
+.hero__links    { grid-column: 1 / -1; grid-row: 7; margin-top: 1.75rem; }
+
+.dot {
+  display: inline-block; width: 9px; height: 9px; margin-right: 0.8rem;
+  border-radius: 50%; background: var(--ember); vertical-align: 0.04em;
+  box-shadow: 0 0 0 4px rgb(208 140 82 / 0.16), 0 0 18px 3px rgb(208 140 82 / 0.55);
+}
+
+.hero__name {
+  font: 300 clamp(3.6rem, 9.4vw, 8.75rem)/0.92 var(--serif);
+  letter-spacing: -0.028em;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.05), 0 2px 26px rgb(0 0 0 / 0.6);
+}
+.hero__name span { display: block; }
+
+.hero__role { font-size: 1.0625rem; color: var(--ash-dim); }
+.hero__lead {
+  font: 350 clamp(1.5rem, 2.6vw, 2.125rem)/1.28 var(--serif);
+  letter-spacing: -0.01em; max-width: 26em;
+}
+.hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.hero__links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; font-weight: 500; }
+
+.hero__portrait img {
+  width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
+  border: 1px solid var(--hairline-strong);
+  filter: saturate(0.92) contrast(1.02) brightness(0.96);
+}
+
+@media (min-width: 640px) {
+  .hero__status   { margin-bottom: 2.25rem; }
+  .hero__name     { grid-row: 2; }
+  .hero__portrait { grid-column: 6 / span 3; grid-row: 2 / span 5; align-self: end; margin: 0; }
+  .hero__role     { grid-column: 1 / span 5; grid-row: 3; margin-top: 2rem; }
+  .hero__lead     { grid-column: 1 / span 5; grid-row: 4; }
+  .hero__actions  { grid-column: 1 / span 5; grid-row: 5; }
+  .hero__links    { grid-column: 1 / span 5; grid-row: 6; }
+}
+@media (min-width: 1024px) {
+  .hero__name     { grid-column: 1 / span 9; }
+  .hero__portrait { grid-column: 10 / span 3; }
+  .hero__role,
+  .hero__lead     { grid-column: 1 / span 7; }
+  .hero__actions,
+  .hero__links    { grid-column: 1 / span 7; }
+}
+
+
+/* 7. Sections -------------------------------------------------------------- */
+
+.section { padding-block: clamp(5rem, 11vw, 9rem) 0; }
+.section--last { padding-bottom: clamp(5rem, 11vw, 9rem); }
+
+.section__title {
+  grid-column: 1 / -1;
+  font: 300 clamp(2.5rem, 5.4vw, 4.75rem)/1 var(--serif);
+  letter-spacing: -0.025em;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.05), 0 2px 22px rgb(0 0 0 / 0.55);
+}
+.section__note {
+  grid-column: 1 / -1; margin-top: 1.25rem;
+  max-width: calc(46ch + 2 * var(--cell-pad)); color: var(--ash-dim);
+}
+
+
+/* 8. Work ------------------------------------------------------------------ */
+
+.work {
+  position: relative;               /* the title link stretches over the whole card */
+  display: grid; align-content: start; gap: 1.25rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+.work--wide   { grid-column: span var(--span-wide); --ratio: 16 / 10; }
+.work--narrow { grid-column: span var(--span-narrow); --ratio: 4 / 5; }
+
+.work__media {
+  position: relative; overflow: hidden;
+  aspect-ratio: var(--ratio);
+  border: 1px solid var(--hairline-strong);
+  background: #181716;
+}
+.work__media img { width: 100%; height: 100%; object-fit: cover; }
+
+.work__title { font: 400 clamp(1.625rem, 2.4vw, 2rem)/1.15 var(--serif); letter-spacing: -0.01em; }
+.work__title a { text-decoration: none; }
+.work__title a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.work__title a:focus-visible { outline: none; }
+.work__title a:focus-visible::after { outline: 2px solid var(--ember); outline-offset: 6px; }
+.work__title a:hover { text-decoration: underline; text-decoration-color: var(--ember); }
+
+.work__body { display: grid; gap: 0.75rem; }
+.work__text { max-width: 52ch; }
+.work__tags { display: flex; flex-wrap: wrap; gap: 0.15rem 1.1rem; color: var(--ash-dim); font-size: 0.9375rem; }
+.work__links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; font-size: 0.9375rem; font-weight: 500; }
+.work__links a { position: relative; z-index: 2; }     /* sits above the stretched title link */
+
+/* The lamp over project images: dim until you point at them, then a pool of light follows you.
+   Touch screens never hover, so they always see the images at full strength. */
+@media (hover: hover) and (pointer: fine) {
+  .work__media::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%),
+      transparent 0, transparent calc(var(--r) * 0.4), rgb(10 9 9 / 0.38) var(--r));
+    transition: --r 0.5s cubic-bezier(0.2, 0.6, 0.2, 1);
+  }
+  .work__media { --r: 0px; }
+  .work:hover .work__media,
+  .work:focus-within .work__media { --r: 260px; }
+}
+
+@media (min-width: 640px) {
+  .work__media { aspect-ratio: auto; height: var(--media-h); }
+  :root { --media-h: clamp(360px, 54vw, 440px); }
+}
+@media (min-width: 1024px) {
+  :root { --media-h: clamp(380px, 38vw, 470px); }
+}
+
+
+/* 9. Experience ------------------------------------------------------------ */
+
+.roles { margin-top: clamp(2.5rem, 5vw, 4rem); }
+
+.role { padding-block: 2.25rem 2.75rem; border-top: 1px solid var(--hairline); }
+.role:last-child { border-bottom: 1px solid var(--hairline); }
+
+.role__when {
+  grid-column: 1 / -1; margin-bottom: 0.75rem;
+  color: var(--ash-dim); font-size: 0.9375rem; font-variant-numeric: tabular-nums;
+}
+.role__when span { display: block; }
+.role__body { grid-column: 1 / -1; position: relative; }
+
+/* The seam to the left of each role is the timeline. The dot sits right on it. */
+.role__body::before {
+  content: ""; position: absolute; left: 0; top: 0.6em;
+  width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%;
+  background: var(--char); border: 1px solid var(--ash-dim);
+}
+.role--current .role__body::before {
+  background: var(--ember); border-color: var(--ember);
+  box-shadow: 0 0 0 4px rgb(208 140 82 / 0.16), 0 0 16px 3px rgb(208 140 82 / 0.5);
+}
+
+.role__title { font: 400 clamp(1.5rem, 2.2vw, 1.875rem)/1.2 var(--serif); letter-spacing: -0.01em; }
+.role__org { margin-top: 0.15rem; color: var(--ash-dim); }
+.role__list { margin-top: 1.1rem; display: grid; gap: 0.6rem; max-width: 62ch; }
+.role__list li { position: relative; padding-left: 1.25rem; }
+.role__list li::before { content: ""; position: absolute; left: 0; top: 0.85em; width: 0.55rem; height: 1px; background: var(--ash-dim); }
+
+@media (min-width: 640px) {
+  .role__when { grid-column: 1 / span 2; margin-bottom: 0; }
+  .role__body { grid-column: 3 / -1; }
+}
+@media (min-width: 1024px) {
+  .role__when { grid-column: 1 / span 3; }
+  .role__body { grid-column: 4 / -1; }
+}
+
+
+/* 10. About ---------------------------------------------------------------- */
+
+.about__bio { grid-column: 1 / -1; margin-top: clamp(2rem, 4vw, 3rem); }
+.about__lead { font: 330 clamp(1.5rem, 2.8vw, 2.25rem)/1.32 var(--serif); letter-spacing: -0.01em; max-width: 28em; }
+.about__more { margin-top: 1.5rem; max-width: 60ch; }
+
+.facts { grid-column: 1 / -1; margin-top: 3rem; display: grid; gap: 1.5rem; }
+.facts dt { color: var(--ash-dim); font-size: 0.9375rem; }
+.facts dd { margin-top: 0.15rem; }
+.facts__clock { color: var(--ash-dim); }
+.facts__clock:not([hidden]) { display: block; }
+
+@media (min-width: 1024px) {
+  .about__bio { grid-column: 1 / span 8; }
+  .facts { grid-column: 10 / span 3; margin-top: clamp(2rem, 4vw, 3rem); align-content: start; }
+}
+
+
+/* 11. Skills --------------------------------------------------------------- */
+
+.skills__group { grid-column: 1 / -1; margin-top: clamp(2rem, 4vw, 3rem); }
+.skills__name { font: 400 1.5rem/1.2 var(--serif); letter-spacing: -0.005em; margin-bottom: 0.9rem; }
+.skills__list li { padding-block: 0.5rem; border-top: 1px solid var(--hairline); }
+.skills__list li:last-child { border-bottom: 1px solid var(--hairline); }
+
+@media (min-width: 640px)  { .skills__group { grid-column: span 4; } }
+
+
+/* 12. Contact and footer --------------------------------------------------- */
+
+.contact__mail {
+  grid-column: 1 / -1; margin-top: clamp(2rem, 4vw, 3rem);
+  font: 300 clamp(2rem, 6.6vw, 5.75rem)/1.05 var(--serif); letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.05), 0 2px 22px rgb(0 0 0 / 0.55);
+}
+.contact__mail a { text-decoration-thickness: 1px; text-underline-offset: 0.14em; }
+.contact__actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.25rem; }
+.contact__links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 2rem; font-weight: 500; }
+
+.footer { border-top: 1px solid var(--hairline); padding-block: 1.75rem 2.25rem; color: var(--ash-dim); font-size: 0.9375rem; }
+.footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-inline: var(--cell-pad); }
+
+
+/* 13. Motion --------------------------------------------------------------- */
+
+/* One entrance only: the hero text comes up out of the dark while the wall lights. */
+.rise {
+  animation: rise 1s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+  animation-delay: calc(0.4s + var(--i, 0) * 0.1s);
+}
+@keyframes rise { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise { animation: none; }
+  .js .wall { transition: none; }
+  .work__media::after { transition: none; }
+}
+
+
+/* 14. Print ---------------------------------------------------------------- */
+/* Ctrl/Cmd+P gives a clean, light, text-only résumé. Use it to remake assets/resume.pdf. */
+
+@media print {
+  @page { size: A4; margin: 14mm 16mm; }
+
+  :root { color-scheme: light; --ash: #111; --ash-dim: #444; --hairline: #c9c9c9; --hairline-strong: #999; --planks: 12; --cell-pad: 0px; }
+  html, body { background: #fff !important; color: #111 !important; }
+  body { font: 400 9.5pt/1.4 var(--serif); text-shadow: none !important; }
+  * { text-shadow: none !important; animation: none !important; }
+
+  .wall, .nav, .skip, .hero__status, .hero__portrait, .hero__actions, .hero__role, .hero__links,
+  .work__media, .contact__actions, .section__note, #contact .section__title, .footer, .sr-only { display: none !important; }
+
+  .container { width: auto; }
+  .planks { display: block; }
+  main { display: flex; flex-direction: column; }
+  /* The name and the contact line come first, like the top of a paper résumé. */
+  .hero, #contact { order: 0; }
+  #experience { order: 1; } #work { order: 2; } #skills { order: 3; } #about { order: 4; }
+
+  .hero { display: block; min-height: 0; padding: 0 0 2mm; }
+  .hero__name { font: 400 26pt/1 var(--serif); letter-spacing: -0.01em; }
+  .hero__name span { display: inline; }
+  .hero__lead { font: 400 11pt/1.35 var(--serif); margin-top: 3mm; max-width: none; }
+
+  .section, .section--last { padding: 6mm 0 0; break-inside: auto; }
+  .section__title { font: 600 11pt/1.2 var(--sans); letter-spacing: 0.01em; margin-bottom: 2mm; border-bottom: 1px solid #999; padding-bottom: 1mm; }
+
+  .roles { margin: 0; }
+  .role { display: grid; grid-template-columns: 30mm 1fr; padding: 2.5mm 0; border: 0 !important; break-inside: avoid; }
+  .role__when { grid-column: 1; margin: 0; font-size: 9pt; }
+  .role__body { grid-column: 2; }
+  .role__body::before { display: none; }
+  .role__title { font: 600 10.5pt/1.25 var(--sans); }
+  .role__org { margin: 0; }
+  .role__list { margin-top: 1mm; gap: 0.6mm; max-width: none; }
+  .role__list li::before { background: #111; }
+
+  .work { display: block; margin: 0 0 3mm; break-inside: avoid; }
+  .work__title { font: 600 10.5pt/1.25 var(--sans); }
+  .work__title a, .work__links a { text-decoration: none; }
+  /* On paper a link is useless unless you can read where it goes, so print the address after it. */
+  .work__title a::after, .work__links a::after, .contact__links a::after {
+    content: " (" attr(href) ")"; position: static; display: inline; inset: auto; z-index: auto;
+    font: 400 8pt/1.2 var(--sans); color: #444; outline: 0;
+  }
+  .work__body { gap: 0.5mm; }
+  .work__tags { font-size: 9pt; gap: 0 3mm; }
+  .work__links { font-size: 9pt; font-weight: 400; gap: 0 5mm; }
+
+  #skills .container { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 6mm; }
+  #skills .section__title { grid-column: 1 / -1; }
+  .skills__group { grid-column: auto !important; margin: 0; }
+  .skills__name { font: 600 9.5pt/1.2 var(--sans); margin-bottom: 1mm; }
+  .skills__list li, .skills__list li:last-child { padding: 0; border: 0; }
+
+  .about__bio { margin: 0; }
+  .about__lead { font: 400 10pt/1.4 var(--serif); max-width: none; }
+  .about__more { margin-top: 1.5mm; max-width: none; }
+  .facts { display: none; }
+
+  #contact.section { padding: 0 0 2mm; }
+  #contact .container { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1mm 6mm; }
+  .contact__mail { font: 400 10pt/1.3 var(--sans); margin: 0; }
+  .contact__mail a { text-decoration: none; }
+  .contact__links { display: flex; gap: 0 6mm; margin: 0; font-size: 9pt; font-weight: 400; }
+  .contact__links a { text-decoration: none; }
+}
