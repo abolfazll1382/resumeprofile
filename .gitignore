@@ -1,0 +1,6 @@
+node_modules/
+.aistudio/
+.playwright-cli/
+.env
+.DS_Store
+Thumbs.db

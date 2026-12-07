@@ -18,13 +18,17 @@
   <meta property="og:description" content="Web applications and RESTful APIs with Python and Django, and AI models integrated into working software. Projects, experience and contact details.">
   <meta name="twitter:card" content="summary">
 
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
   <link rel="preload" href="../assets/img/charred-wood.webp" as="image" type="image/webp">
+  <link rel="dns-prefetch" href="https://jdrouyesh.ir">
+  <link rel="preconnect" href="https://jdrouyesh.ir" crossorigin>
+  <link rel="dns-prefetch" href="https://github.com">
+  <link rel="preconnect" href="https://github.com" crossorigin>
 
   <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="../css/styles.css">
   <script src="../js/vendor/lenis.min.js" defer></script>
-  <script src="../js/site.js" defer></script>
+  <script type="module" src="../js/site.js"></script>
 
   <script type="application/ld+json">
   {
@@ -53,7 +57,6 @@
           <li><a href="#work">Projects</a></li>
           <li><a href="#experience" data-also="education">Experience</a></li>
           <li><a href="#about" data-also="skills">About</a></li>
-          <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
       <div class="nav__end">
@@ -69,15 +72,19 @@
     <!-- ===================================================== HERO -->
     <section class="hero" aria-labelledby="name">
       <div class="container planks hero__grid">
-        <p class="hero__status rise" style="--i:0"><span class="dot" aria-hidden="true"></span>Open to backend roles</p><!-- EDIT: or delete this line -->
+        <h1 class="hero__name rise" id="name" style="--i:0"><span>Abolfazl</span> <span>Khaleghi</span></h1>
 
-        <h1 class="hero__name rise" id="name" style="--i:1"><span>Abolfazl</span> <span>Khaleghi</span></h1>
+        <ul class="hero__links rise" style="--i:1">
+          <li><a href="https://github.com/abolfazll1382">github.com/abolfazll1382</a></li>
+          <li><a href="tel:+989102943789">+98 910 294 3789</a></li>
+          <li><a href="mailto:a.khaleghi1382@gmail.com">a.khaleghi1382@gmail.com</a></li>
+        </ul>
 
-        <!-- EDIT (optional): a photo. Remove the comment marks and see README, "Add your photo".
-        <figure class="hero__portrait rise" style="--i:2">
-          <img src="../assets/img/portrait.jpg" width="800" height="1000" alt="Portrait of Abolfazl Khaleghi" fetchpriority="high">
+        <figure class="hero__portrait rise" style="--i:1">
+          <div class="hero__portrait-frame">
+            <img src="../assets/img/portrait-en.svg" width="800" height="1000" alt="Portrait of Abolfazl Khaleghi" fetchpriority="high" referrerpolicy="no-referrer">
+          </div>
         </figure>
-        -->
 
         <p class="hero__role rise" style="--i:2">Backend developer (Python / Django), Qom</p>
         <p class="hero__lead rise" style="--i:3">Web applications and backend APIs with Python and Django, and AI models integrated into working software.</p>
@@ -87,11 +94,6 @@
           <a class="btn" href="#work">See projects</a>
         </div>
 
-        <ul class="hero__links rise" style="--i:5">
-          <li><a href="https://github.com/abolfazll1382">GitHub</a></li>
-          <li><a href="mailto:a.khaleghi1382@gmail.com">Email</a></li>
-        </ul>
-
         <a class="hero__cue" href="#work" aria-hidden="true" tabindex="-1"><span>Scroll</span><i></i></a>
       </div>
     </section>
@@ -100,53 +102,47 @@
     <section class="section" id="work" aria-labelledby="work-title">
       <div class="container planks">
         <h2 class="section__title" id="work-title">Selected projects</h2>
-        <p class="section__note">Three projects from GitHub, two of them still in development. The title of each one opens its source code.</p>
+        <p class="section__note">Three projects from GitHub, two of them still in development. Clicking any project opens its GitHub repository.</p>
 
-        <article class="work work--wide">
+        <article class="work work--wide" data-project="warehouse">
           <div class="work__media">
             <img src="../assets/img/project-warehouse-en.webp" width="1600" height="1000" loading="lazy" decoding="async"
                  alt="Architecture diagram: an admin dashboard and a storefront talk to DRF ViewSets, then serializers, then a service layer that holds the business logic (inventory updates and OTP management), then PostgreSQL. Everything runs in Docker, with separate management and employee access levels.">
           </div>
           <div class="work__body">
-            <h3 class="work__title"><a href="https://github.com/abolfazll1382/warehouse">Warehouse and Sales Management System (ERP)</a></h3>
+            <h3 class="work__title"><a href="https://github.com/abolfazll1382/warehouse" rel="noopener noreferrer" data-project="warehouse">Warehouse and Sales Management System (ERP)</a></h3>
             <p class="work__text">Implemented a Service Layer architecture that separates business logic (inventory updates, OTP management) from the API and serializer layers. Built CRUD endpoints with DRF ViewSets, role-based access levels (management and employees) and backend tests. Designed the PostgreSQL database and containerised the project with Docker, with an admin dashboard and a store section.</p>
             <ul class="work__tags"><li class="work__flag">In development</li><li>Service Layer</li><li>DRF</li><li>PostgreSQL</li><li>Docker</li></ul>
             <p class="work__repo">abolfazll1382/<wbr>warehouse</p>
           </div>
         </article>
 
-        <article class="work work--narrow">
+        <article class="work work--narrow" data-project="service_management_system">
           <div class="work__media">
             <img src="../assets/img/project-service-en.webp" width="800" height="1000" loading="lazy" decoding="async"
                  alt="Architecture diagram: two separate areas, employees and customers, each with its own permission levels, sit on a services layer that holds the business logic. Settings are split by environment, the interface is bilingual and the backend has tests.">
           </div>
           <div class="work__body">
-            <h3 class="work__title"><a href="https://github.com/abolfazll1382/service_management_system">Service Management System</a></h3>
+            <h3 class="work__title"><a href="https://github.com/abolfazll1382/service_management_system" rel="noopener noreferrer" data-project="service_management_system">Service Management System</a></h3>
             <p class="work__text">Designed a modular backend with separated environment settings, a Services layer for business logic, and bilingual support. Built two separate sections (employees and customers) with access levels, separated permissions and backend tests.</p>
             <ul class="work__tags"><li class="work__flag">In development</li><li>Services</li><li>Permissions</li><li>Bilingual</li></ul>
             <p class="work__repo">abolfazll1382/<wbr>service_<wbr>management_<wbr>system</p>
           </div>
         </article>
 
-        <article class="work work--narrow">
+        <article class="work work--narrow" data-project="voxtral-model">
           <div class="work__media">
             <img src="../assets/img/project-speech-en.webp" width="800" height="1000" loading="lazy" decoding="async"
                  alt="Diagram: an audio file goes into a Django microservice, the Voxtral-Small model runs on PyTorch and Transformers and returns text. Whisper, Qwen, NVIDIA NeMo and NexaAI were benchmarked for accuracy and performance.">
           </div>
           <div class="work__body">
-            <h3 class="work__title"><a href="https://github.com/abolfazll1382/voxtral-model">Speech-to-Text Microservice with Django</a></h3>
+            <h3 class="work__title"><a href="https://github.com/abolfazll1382/voxtral-model" rel="noopener noreferrer" data-project="voxtral-model">Speech-to-Text Microservice with Django</a></h3>
             <p class="work__text">Designed and built an audio-processing microservice in Python and Django, integrating the MistralAI Voxtral-Small model. Used PyTorch and Transformers, and benchmarked Whisper, Qwen, NVIDIA NeMo and NexaAI to compare accuracy and performance.</p>
             <ul class="work__tags"><li>Django</li><li>PyTorch</li><li>Transformers</li><li>Voxtral</li></ul>
             <p class="work__repo">abolfazll1382/<wbr>voxtral-<wbr>model</p>
           </div>
         </article>
 
-        <article class="work work--wide work--cta">
-          <div class="work__media">
-            <h3 class="work__title"><a href="https://github.com/abolfazll1382">All projects on GitHub</a></h3>
-            <p class="work__handle">github.com/abolfazll1382</p>
-          </div>
-        </article>
       </div>
     </section>
 
@@ -249,7 +245,7 @@
         <dl class="facts">
           <div>
             <dt>Based in</dt>
-            <dd>Qom, Iran<span class="facts__clock" data-clock="Asia/Tehran" hidden> · Local time <time></time></span></dd>
+            <dd>Qom, Iran</dd>
           </div>
           <div>
             <dt>Military service</dt>
@@ -260,7 +256,7 @@
     </section>
 
     <!-- ===================================================== SKILLS -->
-    <section class="section" id="skills" aria-labelledby="skills-title">
+    <section class="section section--last" id="skills" aria-labelledby="skills-title">
       <div class="container planks">
         <h2 class="section__title" id="skills-title">Technical skills</h2>
 
@@ -304,27 +300,6 @@
         </div>
       </div>
     </section>
-
-    <!-- ===================================================== CONTACT -->
-    <section class="section section--last" id="contact" aria-labelledby="contact-title">
-      <div class="container planks">
-        <h2 class="section__title" id="contact-title">Contact</h2>
-        <p class="section__note">Email is the quickest way to reach me.</p>
-
-        <p class="contact__mail"><a href="mailto:a.khaleghi1382@gmail.com">a.khaleghi1382@<wbr>gmail.com</a></p>
-
-        <div class="contact__actions">
-          <button class="btn" type="button" data-copy="a.khaleghi1382@gmail.com" data-done="Email copied" data-fail="Couldn't copy. The address is selected: press Ctrl+C (Cmd+C on a Mac).">Copy email</button>
-          <a class="btn btn--primary" href="../assets/Abolfazl-Khaleghi-Resume-EN.pdf" download="Abolfazl-Khaleghi-Resume-EN.pdf" data-pdf>Download résumé (PDF)</a>
-          <a class="btn" href="../assets/Abolfazl-Khaleghi-Resume-EN-print.pdf" download="Abolfazl-Khaleghi-Resume-EN-print.pdf" data-pdf>Printable version (white PDF)</a>
-        </div>
-
-        <ul class="contact__links">
-          <li><a href="https://github.com/abolfazll1382">GitHub</a></li>
-        </ul>
-        <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
-      </div>
-    </section>
   </main>
 
   <footer class="footer">
@@ -333,5 +308,29 @@
       <p>Plain HTML, CSS and a little JavaScript. No trackers.</p>
     </div>
   </footer>
+
+  <div class="page-loader" id="page-loader" data-loader hidden role="status" aria-live="polite" data-lenis-prevent>
+    <div class="page-loader__grid" aria-hidden="true"></div>
+    <div class="page-loader__card">
+      <div class="py-loader__spinner" aria-hidden="true">
+        <svg class="py-loader__ring" viewBox="0 0 64 64" width="68" height="68">
+          <circle class="py-loader__ring-track" cx="32" cy="32" r="28" />
+          <circle class="py-loader__ring-blue" cx="32" cy="32" r="28" />
+          <circle class="py-loader__ring-gold" cx="32" cy="32" r="22" />
+        </svg>
+        <svg class="py-loader__logo" viewBox="0 0 32 32" width="26" height="26">
+          <path fill="#4b8bbe" d="M15.8 3C9.6 3 10 5.7 10 5.7v2.8h5.9v.9H7.6S4 9 4 15.2c0 6.2 3.1 6 3.1 6h1.9v-2.9s-.1-3.1 3-3.1h5.3s2.9.1 2.9-2.8V6.1S20.7 3 15.8 3zm-3.2 1.8a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z"/>
+          <path fill="#ffd43b" d="M16.2 29c6.2 0 5.8-2.7 5.8-2.7v-2.8h-5.9v-.9h8.3s3.6.4 3.6-5.8c0-6.2-3.1-6-3.1-6H23v2.9s.1 3.1-3 3.1h-5.3s-2.9-.1-2.9 2.8v6.3S11.3 29 16.2 29zm3.2-1.8a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2z"/>
+        </svg>
+      </div>
+      <p class="page-loader__eyebrow"><span class="page-loader__dot" aria-hidden="true"></span><span data-loader-eyebrow>LOADING</span></p>
+      <h2 class="page-loader__title" data-loader-title>Redirecting…</h2>
+      <div class="page-loader__bar" aria-hidden="true"><i></i></div>
+      <p class="page-loader__status" data-loader-status>Please wait a moment…</p>
+      <div class="page-loader__actions">
+        <button class="btn btn--small" type="button" data-loader-cancel>Return to résumé</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

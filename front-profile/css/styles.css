@@ -330,21 +330,14 @@ body::before {
 }
 .hero > .container { align-items: end; will-change: transform, opacity; }
 
-/* Phones: four planks. Status, name, role, lead, buttons, links. */
-.hero__status   { grid-column: 1 / -1; grid-row: 1; margin-bottom: 1.75rem; font-size: 0.9375rem; color: var(--ash-dim); }
-.hero__name     { grid-column: 1 / -1; grid-row: 2; }
-.hero__portrait { grid-column: 3 / span 2; grid-row: 3; margin-block: 1.75rem 0.25rem; }   /* optional photo, see README */
+/* Phones: four planks. Name, links, portrait, role, lead, buttons. */
+.hero__name     { grid-column: 1 / -1; grid-row: 1; }
+.hero__links    { grid-column: 1 / -1; grid-row: 2; margin-top: 1.15rem; }
+.hero__portrait { grid-column: 3 / span 2; grid-row: 3; margin-block: 1.75rem 0.25rem; }   /* optional photo */
 .hero__role     { grid-column: 1 / -1; grid-row: 4; margin-top: 1.5rem; font-weight: 500; }
 .hero__lead     { grid-column: 1 / -1; grid-row: 5; margin-top: 0.75rem; }
 .hero__actions  { grid-column: 1 / -1; grid-row: 6; margin-top: 2rem; }
-.hero__links    { grid-column: 1 / -1; grid-row: 7; margin-top: 1.75rem; }
 .hero__cue      { display: none; }
-
-.dot {
-  display: inline-block; width: 9px; height: 9px; margin-inline-end: 0.8rem;
-  border-radius: 50%; background: var(--ember); vertical-align: 0.04em;
-  box-shadow: 0 0 0 4px rgb(208 140 82 / 0.16), 0 0 18px 3px rgb(208 140 82 / 0.55);
-}
 
 .hero__name {
   font: 300 clamp(3.6rem, 9.4vw, 8.75rem)/0.92 var(--serif);
@@ -359,11 +352,26 @@ body::before {
   letter-spacing: -0.01em; max-width: 26em;
 }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-.hero__links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; font-weight: 500; }
+.hero__links {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.85rem;
+  font-size: 0.95rem; font-weight: 500; color: var(--ash);
+  font-variant-numeric: tabular-nums;
+}
+.hero__links li { display: inline-flex; align-items: center; gap: 0.85rem; }
+.hero__links li:not(:last-child)::after {
+  content: "·"; color: var(--ash-dim); opacity: 0.6;
+}
+.hero__links a { text-decoration-color: rgb(230 226 217 / 0.35); }
+.hero__links a:hover { color: var(--ember); text-decoration-color: var(--ember); }
 
+.hero__portrait-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--hairline-strong);
+  background: #161514;
+}
 .hero__portrait img {
   width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
-  border: 1px solid var(--hairline-strong);
   filter: saturate(0.92) contrast(1.02) brightness(0.96);
 }
 
@@ -383,22 +391,22 @@ body::before {
 .is-scrolled .hero__cue { opacity: 0; pointer-events: none; }
 
 @media (min-width: 640px) {
-  .hero__status   { margin-bottom: clamp(1rem, 3.5vh, 2.25rem); }
-  .hero__portrait { grid-column: 6 / span 3; grid-row: 2 / span 5; align-self: end; margin: 0; }
-  .hero__role     { grid-column: 1 / span 5; grid-row: 3; margin-top: 2rem; }
+  .hero__name     { grid-column: 1 / span 5; grid-row: 1; }
+  .hero__links    { grid-column: 1 / span 5; grid-row: 2; margin-top: 1.25rem; }
+  .hero__portrait { grid-column: 6 / span 3; grid-row: 1 / span 4; align-self: end; margin: 0; }
+  .hero__role     { grid-column: 1 / span 5; grid-row: 3; margin-top: 1.5rem; }
   .hero__lead     { grid-column: 1 / span 5; grid-row: 4; }
   .hero__actions  { grid-column: 1 / span 5; grid-row: 5; }
-  .hero__links    { grid-column: 1 / span 5; grid-row: 6; }
-  .hero__cue      { display: flex; grid-column: 7 / -1; grid-row: 6; }
+  .hero__cue      { display: flex; grid-column: 7 / -1; grid-row: 5; margin-top: 1.5rem; }
 }
 @media (min-width: 1024px) {
   .hero__name     { grid-column: 1 / span 9; }
-  .hero__portrait { grid-column: 10 / span 3; }
+  .hero__portrait { grid-column: 10 / span 3; grid-row: 1 / span 4; align-self: end; }
+  .hero__links,
   .hero__role,
-  .hero__lead     { grid-column: 1 / span 7; }
-  .hero__actions,
-  .hero__links    { grid-column: 1 / span 7; }
-  .hero__cue      { grid-column: 10 / -1; }
+  .hero__lead,
+  .hero__actions  { grid-column: 1 / span 7; }
+  .hero__cue      { grid-column: 10 / -1; grid-row: 5; margin-top: 1.5rem; }
 }
 
 
@@ -426,6 +434,7 @@ body::before {
   display: grid; align-content: start; gap: 1.25rem;
   margin-top: clamp(3rem, 6vw, 5rem);
 }
+.work[data-project] { cursor: pointer; }
 .work--wide   { grid-column: span var(--span-wide); --ratio: 16 / 10; }
 .work--narrow { grid-column: span var(--span-narrow); --ratio: 4 / 5; }
 
@@ -434,12 +443,16 @@ body::before {
   aspect-ratio: var(--ratio);
   border: 1px solid var(--hairline-strong);
   background: #181716;
+  transition: border-color 0.35s var(--ease), box-shadow 0.42s var(--ease);
 }
 /* The picture is a little taller than its frame so it can slide (see "Scroll motion"). */
 .work__media img {
   position: absolute; left: 0; top: -7%;
   width: 100%; height: 114%; object-fit: cover;
-  transform: translate3d(0, var(--py, 0px), 0);
+  transform-origin: 50% 50%;
+  transform: translate3d(0, var(--py, 0px), 0) scale(var(--img-zoom, 1));
+  transition: transform 0.42s var(--ease);
+  will-change: transform;
 }
 
 .work__title { font: 400 clamp(1.625rem, 2.4vw, 2rem)/1.15 var(--serif); letter-spacing: -0.01em; }
@@ -470,18 +483,26 @@ body::before {
 .work--cta .work__handle { color: var(--ash-dim); }
 .work--cta .work__media::after { display: none; }
 
-/* The lamp over project images: dim until you point at them, then a pool of light follows you.
+/* The lamp over project images plus subtle forward zoom on hover (without moving the frame).
    Touch screens never hover, so they always see the images at full strength. */
 @media (hover: hover) and (pointer: fine) {
   .work__media::after {
     content: ""; position: absolute; inset: 0; pointer-events: none;
     background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%),
-      transparent 0, transparent calc(var(--r) * 0.4), rgb(10 9 9 / 0.38) var(--r));
+      transparent 0, transparent calc(var(--r) * 0.4), rgb(10 9 9 / 0.34) var(--r));
     transition: --r 0.5s cubic-bezier(0.2, 0.6, 0.2, 1);
   }
   .work__media { --r: 0px; }
   .work:hover .work__media,
-  .work:focus-within .work__media { --r: 260px; }
+  .work:focus-within .work__media {
+    --r: 260px;
+    border-color: rgb(230 226 217 / 0.5);
+    box-shadow: 0 18px 44px rgb(0 0 0 / 0.44);
+  }
+  .work:hover .work__media img,
+  .work:focus-within .work__media img {
+    --img-zoom: 1.032;
+  }
 }
 
 @media (min-width: 640px) {
@@ -580,6 +601,218 @@ body::before {
 .footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-inline: var(--cell-pad); }
 
 
+/* 12b. Modern Python-inspired loading overlay ------------------------------- */
+
+.page-loader {
+  --py-bg: #0b1017;
+  --py-blue: #3776ab;
+  --py-blue-bright: #4b8bbe;
+  --py-gold: #ffd43b;
+  --py-ink: #e8eef6;
+  --py-muted: #98a9be;
+  --py-border: rgb(75 139 190 / 0.28);
+}
+
+.page-loader[hidden] { display: none; }
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 3.5vw, 2rem);
+  background:
+    radial-gradient(56% 48% at 50% 42%, rgb(55 118 171 / 0.2), transparent 72%),
+    radial-gradient(42% 40% at 58% 58%, rgb(255 212 59 / 0.08), transparent 72%),
+    rgb(10 14 20 / 0.98);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s var(--ease);
+  text-shadow: none;
+}
+.page-loader.is-open { opacity: 1; pointer-events: auto; }
+
+.page-loader__grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgb(75 139 190 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(75 139 190 / 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(72% 62% at 50% 50%, #000 28%, transparent 100%);
+}
+
+.page-loader__card {
+  position: relative;
+  width: min(100%, 29rem);
+  padding: 2rem clamp(1.35rem, 3.5vw, 2rem) 1.7rem;
+  border: 1px solid var(--py-border);
+  border-radius: 14px;
+  background: linear-gradient(170deg, #131d29 0%, var(--py-bg) 100%);
+  box-shadow: 0 28px 80px rgb(0 0 0 / 0.78), 0 0 0 1px rgb(255 255 255 / 0.04);
+  overflow: hidden;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 0.72rem;
+  transform: translate3d(0, 12px, 0) scale(0.98);
+  transition: transform 0.28s var(--ease);
+}
+.page-loader.is-open .page-loader__card {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.page-loader__card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 3px;
+  background: linear-gradient(to right, var(--py-blue), var(--py-blue-bright) 58%, var(--py-gold));
+}
+
+.py-loader__spinner {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  margin-top: 0.2rem;
+  margin-bottom: 0.2rem;
+}
+.py-loader__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.py-loader__ring-track,
+.py-loader__ring-blue,
+.py-loader__ring-gold {
+  fill: none;
+  stroke-linecap: round;
+  transform-origin: 32px 32px;
+}
+.py-loader__ring-track {
+  stroke: rgb(75 139 190 / 0.16);
+  stroke-width: 2.5;
+}
+.py-loader__ring-blue {
+  stroke: var(--py-blue-bright);
+  stroke-width: 2.8;
+  stroke-dasharray: 56 120;
+  animation: py-orbit 1.3s linear infinite;
+}
+.py-loader__ring-gold {
+  stroke: var(--py-gold);
+  stroke-width: 2.2;
+  stroke-dasharray: 38 100;
+  animation: py-orbit-rev 1.8s linear infinite;
+}
+@keyframes py-orbit {
+  to { transform: rotate(360deg); }
+}
+@keyframes py-orbit-rev {
+  to { transform: rotate(-360deg); }
+}
+
+.py-loader__logo {
+  position: relative;
+  display: block;
+  filter: drop-shadow(0 2px 10px rgb(55 118 171 / 0.38));
+}
+
+.page-loader__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8cc4f0;
+}
+.page-loader__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--py-gold);
+  box-shadow: 0 0 10px rgb(255 212 59 / 0.85);
+  animation: loader-pulse 1.3s ease-in-out infinite;
+}
+@keyframes loader-pulse {
+  50% { opacity: 0.38; transform: scale(0.8); }
+}
+
+.page-loader__title {
+  font: 600 clamp(1.2rem, 2.4vw, 1.45rem)/1.35 var(--sans);
+  color: var(--py-ink);
+  letter-spacing: -0.01em;
+}
+
+.page-loader__bar {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  margin-top: 0.25rem;
+  border-radius: 2px;
+  background: rgb(75 139 190 / 0.16);
+  overflow: hidden;
+}
+.page-loader__bar i {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 48%;
+  background: linear-gradient(to right, transparent, var(--py-blue-bright) 48%, var(--py-gold));
+  box-shadow: 0 0 12px rgb(75 139 190 / 0.65);
+  animation: loader-sweep 1.25s var(--ease) infinite;
+}
+.page-loader.is-done .page-loader__bar i {
+  width: 100%;
+  animation: none;
+  background: linear-gradient(to right, var(--py-blue-bright), var(--py-gold));
+}
+@keyframes loader-sweep {
+  0%   { transform: translateX(-110%); }
+  100% { transform: translateX(240%); }
+}
+:lang(fa) .page-loader__bar i {
+  background: linear-gradient(to left, transparent, var(--py-blue-bright) 48%, var(--py-gold));
+  animation-name: loader-sweep-rtl;
+}
+@keyframes loader-sweep-rtl {
+  0%   { transform: translateX(110%); }
+  100% { transform: translateX(-240%); }
+}
+
+.page-loader__status {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--py-muted);
+}
+.page-loader.is-slow .page-loader__status { color: #fde68a; }
+.page-loader.is-done .page-loader__status { color: #b9e5ff; }
+
+.page-loader__actions {
+  margin-top: 0.35rem;
+  display: flex;
+  justify-content: center;
+}
+.page-loader__actions .btn {
+  min-height: 38px;
+  padding: 0.45rem 1.05rem;
+  border-radius: 7px;
+  border-color: var(--py-border);
+  background: #172331;
+  color: var(--py-ink);
+}
+.page-loader__actions .btn:hover {
+  border-color: var(--py-blue-bright);
+  background: #1d2d40;
+}
+
+
 /* 13. Scroll motion --------------------------------------------------------
    Everything here switches on only when js/site.js adds the "motion" class to <html>.
    Without JavaScript, or with "reduce motion" turned on in the system settings, the page is
@@ -592,31 +825,82 @@ body::before {
 }
 @keyframes rise { from { opacity: 0; } }
 
-/* Blocks fade up as they come into view. */
-.motion .reveal {
-  opacity: 0; transform: translate3d(0, 26px, 0);
-  transition: opacity 1s var(--ease), transform 1.1s var(--ease);
-  transition-delay: calc(var(--d, 0) * 90ms);
+/* Staggered hero scroll-out: name parts split horizontally, portrait wipes via shutter clip,
+   and supporting copy recedes upward with charcoal softness. */
+.motion .hero__name span:first-child {
+  transform: translate3d(calc(var(--hsx, 0px) * -1), var(--hny, 0px), 0) scale(var(--hns, 1));
+  filter: blur(var(--hnb, 0px));
+  opacity: var(--hno, 1);
+  will-change: transform, opacity, filter;
 }
-.motion .reveal.is-in { opacity: 1; transform: none; }
+.motion .hero__name span:last-child {
+  transform: translate3d(var(--hsx, 0px), var(--hny, 0px), 0) scale(var(--hns, 1));
+  filter: blur(var(--hnb, 0px));
+  opacity: var(--hno, 1);
+  will-change: transform, opacity, filter;
+}
+.motion .hero__portrait {
+  transform: translate3d(0, var(--hpy, 0px), 0) scale(var(--hps, 1));
+  clip-path: inset(var(--hpc, 0%) 0 0 0);
+  filter: blur(var(--hpb, 0px));
+  opacity: var(--hpo, 1);
+  will-change: transform, opacity, filter, clip-path;
+}
+.motion .hero__status,
+.motion .hero__role,
+.motion .hero__lead,
+.motion .hero__actions,
+.motion .hero__links {
+  transform: translate3d(0, var(--hcy, 0px), 0);
+  filter: blur(var(--hcb, 0px));
+  opacity: var(--hco, 1);
+  will-change: transform, opacity, filter;
+}
 
-/* Headings: every word slides up from behind an invisible edge. */
-.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-block: 0.16em; margin-block: -0.16em; }
+/* Blocks scrub continuously through enter -> crisp reading zone -> top-edge exit wipe. */
+.motion .scroll-band {
+  opacity: var(--sv, 1);
+  transform: perspective(900px) translate3d(0, var(--sy, 0px), 0) rotateX(var(--sr, 0deg)) scale(var(--ss, 1));
+  filter: blur(var(--sb, 0px));
+  clip-path: inset(calc(var(--sc-top, 0%) * 0.52) -18px calc(var(--sc-bot, 0%) * 0.62) -18px);
+  color: color-mix(in srgb, var(--ember) calc(var(--se, 0) * 32%), var(--ash));
+  text-shadow:
+    0 0 calc(var(--se, 0) * 18px) rgb(208 140 82 / calc(var(--se, 0) * 0.55)),
+    0 1px 12px rgb(0 0 0 / 0.55);
+  will-change: transform, opacity, filter, clip-path;
+}
+
+.motion .scroll-media {
+  opacity: clamp(0.18, var(--mv, 1), 1);
+  transform: translate3d(0, var(--scroll-my, 0px), 0) scale(var(--ms, 1));
+  will-change: transform, opacity;
+}
+
+/* Headings: every word slides up from behind an invisible baseline on entry, catches an ember edge,
+   and retracts upward past the top edge on scroll-out. */
+.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-block: 0.22em; margin-block: -0.22em; }
 .split .w__i { display: inline-block; }
 .motion .split .w__i {
-  transform: translate3d(0, 112%, 0);
-  transition: transform 1.15s var(--ease);
-  transition-delay: calc(var(--wi, 0) * 70ms + var(--d, 0) * 90ms);
+  --w-enter: clamp(0, calc(var(--we, 1) * (1 + var(--wc, 1) * 0.14) - var(--wi, 0) * 0.09), 1);
+  --w-exit: clamp(0, calc(var(--wx, 1) * (1 + var(--wc, 1) * 0.14) - var(--wi, 0) * 0.08), 1);
+  transform: translate3d(0, calc((1 - var(--w-enter)) * 115% - (1 - var(--w-exit)) * 110%), 0)
+             skewY(calc((1 - var(--w-enter)) * 4deg - (1 - var(--w-exit)) * 3deg));
+  opacity: clamp(0, calc(min(var(--w-enter), var(--w-exit)) * 1.15), 1);
+  text-shadow:
+    0 0 calc(var(--wg, 0) * 20px) rgb(208 140 82 / calc(var(--wg, 0) * 0.78)),
+    0 1px 0 rgb(255 255 255 / 0.05),
+    0 2px 22px rgb(0 0 0 / 0.55);
+  will-change: transform, opacity;
 }
-.motion .split.is-in .w__i { transform: none; }
 
-/* The bio: words light up one after another as you scroll, with a glow where the light is now. */
+/* The bio: words light up one after another as you scroll, with a glow where the light is now,
+   then dim and fade cleanly as the paragraph exits upward. */
 .motion .ignite .iw {
   --on: clamp(0, calc((var(--p, 1) * (var(--n) + 4) - var(--i)) / 4), 1);
   --front: calc(1 - abs(var(--on) * 2 - 1));
-  opacity: calc(0.34 + 0.66 * var(--on));
+  opacity: calc(0.12 + 0.88 * var(--on));
   text-shadow:
-    0 0 calc(var(--front) * 18px) rgb(208 140 82 / calc(var(--front) * 0.8)),
+    0 0 calc(var(--front) * 20px) rgb(208 140 82 / calc(var(--front) * 0.9)),
     0 1px 12px rgb(0 0 0 / 0.55);
 }
 
@@ -624,8 +908,22 @@ body::before {
   html { scroll-behavior: auto; }
   .rise { animation: none; }
   .js .wall { transition: none; }
-  .work__media::after { transition: none; }
+  .work__media, .work__media img, .work__media::after { transition: none; }
+  .work:hover .work__media img, .work:focus-within .work__media img { --img-zoom: 1; }
   .hero__cue i::after { animation: none; }
+  .page-loader, .page-loader__card { transition: none; }
+  .page-loader__dot, .page-loader__bar i, .py-loader__ring-blue, .py-loader__ring-gold { animation: none; }
+  .motion .scroll-band,
+  .motion .split .w__i,
+  .motion .hero__name span,
+  .motion .hero__portrait,
+  .motion .hero__status,
+  .motion .hero__role,
+  .motion .hero__lead,
+  .motion .hero__actions,
+  .motion .hero__links {
+    opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important;
+  }
 }
 
 
@@ -668,23 +966,28 @@ body:lang(fa) { font-family: var(--sans); line-height: 1.9; }
   body:lang(fa) { line-height: 1.5; }
 
   /* Undo every scroll effect, whatever state the screen was in. */
-  .reveal, .split .w__i, .ignite .iw { opacity: 1 !important; transform: none !important; }
+  .scroll-band, .split .w__i, .ignite .iw, .hero__name span, .hero__portrait,
+  .hero__status, .hero__role, .hero__lead, .hero__actions, .hero__links {
+    opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important;
+  }
   .hero > .container { opacity: 1 !important; transform: none !important; }
   .split .w { overflow: visible; padding: 0; margin: 0; }
 
-  .wall, .nav, .skip, .hero__status, .hero__portrait, .hero__actions, .hero__role, .hero__links, .hero__cue,
-  .work__media, .work__repo, .work--cta, .contact__actions, .section__note, #contact .section__title, .footer, .sr-only { display: none !important; }
+  .wall, .nav, .skip, .hero__portrait, .hero__actions, .hero__role, .hero__cue,
+  .work__media, .work__repo, .section__note, .footer, .page-loader, .sr-only { display: none !important; }
 
   .container { width: auto; }
   .planks { display: block; }
   main { display: flex; flex-direction: column; }
   /* The name and the contact line come first, like the top of a paper résumé. */
-  .hero, #contact { order: 0; }
+  .hero { order: 0; }
   #experience { order: 1; } #education { order: 2; } #work { order: 3; } #skills { order: 4; } #about { order: 5; }
 
   .hero { display: block; min-height: 0; padding: 0 0 2mm; }
   .hero__name { font: 400 26pt/1.1 var(--serif); letter-spacing: -0.01em; }
   .hero__name span { display: inline; }
+  .hero__links { margin-top: 2mm; font-size: 9pt; gap: 0.2rem 0.6rem; }
+  .hero__links a { text-decoration: none; }
   .hero__lead { font: 400 11pt/1.35 var(--serif); margin-top: 3mm; max-width: none; }
 
   .section, .section--last { padding: 6mm 0 0; break-inside: auto; }

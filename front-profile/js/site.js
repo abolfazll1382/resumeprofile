@@ -9,6 +9,14 @@
      css/styles.css (section 2, "SCROLL MOTION").
    - The smooth mouse-wheel glide comes from Lenis (js/vendor/lenis.min.js, MIT licence).
    ========================================================================== */
+import {
+  clamp,
+  computeBandLifecycle,
+  computeHeroExit,
+  computeIgniteProgress,
+} from './scroll-fx.js';
+import { classifyLink } from './link-loader.js';
+
 (() => {
   'use strict';
 
@@ -22,7 +30,6 @@
   const root = document.documentElement;
   const $  = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
-  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const isFa = (root.lang || '').toLowerCase().indexOf('fa') === 0;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -95,74 +102,14 @@
   }
 
 
-  /* 3. Copy-email button ---------------------------------------------------------- */
+  /* 3. Footer year ---------------------------------------------------------------- */
 
-  function copyButton() {
-    const btn = $('[data-copy]');
-    if (!btn) return;
-    const status = $('[data-copy-status]');
-    const shown = $('.contact__mail a');
-    const label = btn.textContent;
-    let timer = 0;
-
-    btn.addEventListener('click', async () => {
-      const text = btn.dataset.copy || '';
-      let ok = false;
-      try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { /* try the older way */ }
-      if (!ok) {
-        try {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.setAttribute('readonly', '');
-          ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
-          document.body.appendChild(ta);
-          ta.select();
-          ok = document.execCommand('copy');
-          ta.remove();
-        } catch (e) { /* fall through */ }
-      }
-      if (ok) {
-        const done = btn.dataset.done || 'Copied';
-        btn.textContent = done;
-        if (status) status.textContent = done;
-        clearTimeout(timer);
-        timer = setTimeout(() => { btn.textContent = label; }, 2200);
-      } else {
-        // Last resort: select the visible address so the visitor can press Ctrl/Cmd + C.
-        if (shown) {
-          const range = document.createRange();
-          range.selectNodeContents(shown);
-          const sel = window.getSelection();
-          sel.removeAllRanges();
-          sel.addRange(range);
-        }
-        if (status) status.textContent = btn.dataset.fail || 'Copy failed. Select the address and copy it.';
-      }
-    });
-  }
-
-
-  /* 4. Local time in the facts list, and the year in the footer ------------------- */
-
-  function clockAndYear() {
+  function footerYear() {
     $$('[data-year]').forEach(el => {
       try {
         el.textContent = new Intl.DateTimeFormat(isFa ? 'fa-IR-u-ca-persian' : 'en-GB', { year: 'numeric' }).format(new Date());
       } catch (e) { /* keep the year written in the HTML */ }
     });
-    const clocks = $$('[data-clock]');
-    if (!clocks.length) return;
-    const paint = () => clocks.forEach(el => {
-      try {
-        const t = new Intl.DateTimeFormat(isFa ? 'fa-IR' : 'en-GB',
-          { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: el.dataset.clock }).format(new Date());
-        const out = $('time', el);
-        if (out) out.textContent = t;
-        el.hidden = false;
-      } catch (e) { el.hidden = true; }
-    });
-    paint();
-    setInterval(paint, 30000);
   }
 
 
@@ -192,6 +139,7 @@
       }
     });
   }
+
 
 
   /* 6. Every scroll: progress line, menu highlight, and (when switched on) the effects ---- */
@@ -238,18 +186,36 @@
 
   function startMotion() {
     if (fx || !('IntersectionObserver' in window)) return;
-    let lenis = null, io = null, ro = null;
-    const split = [];
+    let lenis = null, ro = null;
+
+    const bandSelectors = '.section__note, .work__body, .role__when, .role__body, .skills__group, .about__more, .facts > div';
+    const mediaSelectors = '.work__media';
+    const clearHeroProps = () => {
+      if (!heroInner) return;
+      ['--hsx', '--hny', '--hns', '--hnb', '--hno', '--hpy', '--hpc', '--hps', '--hpb', '--hpo', '--hcy', '--hcb', '--hco'].forEach(p => {
+        heroInner.style.removeProperty(p);
+      });
+    };
 
     const stop = () => {
       root.classList.remove('motion');
       if (lenis) { lenis.destroy(); lenis = null; }
-      if (io) io.disconnect();
       if (ro) ro.disconnect();
       if (wall) wall.style.removeProperty('--wy');
-      if (heroInner) { heroInner.style.transform = ''; heroInner.style.opacity = ''; }
+      clearHeroProps();
       $$('.work__media img').forEach(img => img.style.removeProperty('--py'));
       $$('.ignite').forEach(p => p.style.removeProperty('--p'));
+      $$('.section__title').forEach(h => {
+        ['--we', '--wx', '--wg', '--wc'].forEach(p => h.style.removeProperty(p));
+      });
+      $$(bandSelectors).forEach(el => {
+        el.classList.remove('scroll-band');
+        ['--sy', '--ss', '--sr', '--sb', '--sc-top', '--sc-bot', '--sv', '--se'].forEach(p => el.style.removeProperty(p));
+      });
+      $$(mediaSelectors).forEach(el => {
+        el.classList.remove('scroll-media');
+        ['--mv', '--scroll-my', '--ms'].forEach(p => el.style.removeProperty(p));
+      });
       fx = null;
     };
 
@@ -261,23 +227,27 @@
 
       // Break headings and the bio into words, once.
       const words = el => el.textContent.trim().split(/\s+/);
-      $$('.section__title').forEach(h => {
-        if (h.classList.contains('split')) return;
-        const list = words(h);
-        h.textContent = '';
-        list.forEach((w, i) => {
-          const outer = document.createElement('span');
-          const inner = document.createElement('span');
-          outer.className = 'w';
-          inner.className = 'w__i';
-          inner.style.setProperty('--wi', i);
-          inner.textContent = w;
-          outer.appendChild(inner);
-          if (i) h.appendChild(document.createTextNode(' '));
-          h.appendChild(outer);
-        });
-        h.classList.add('split');
+      const titles = $$('.section__title');
+      titles.forEach(h => {
+        if (!h.classList.contains('split')) {
+          const list = words(h);
+          h.textContent = '';
+          list.forEach((w, i) => {
+            const outer = document.createElement('span');
+            const inner = document.createElement('span');
+            outer.className = 'w';
+            inner.className = 'w__i';
+            inner.style.setProperty('--wi', i);
+            inner.textContent = w;
+            outer.appendChild(inner);
+            if (i) h.appendChild(document.createTextNode(' '));
+            h.appendChild(outer);
+          });
+          h.style.setProperty('--wc', list.length);
+          h.classList.add('split');
+        }
       });
+
       const lit = $$('.ignite');
       lit.forEach(p => {
         if (p.dataset.split) return;
@@ -295,47 +265,98 @@
         p.dataset.split = '1';
       });
 
-      // Blocks that fade up when they arrive.
-      const blocks = $$('.section__note, .work, .role, .skills__group, .about__more, .facts > div, .contact__mail, .contact__actions, .contact__links');
-      blocks.forEach(el => el.classList.add('reveal'));
-      const arriving = blocks.concat($$('.section__title'));
-      io = new IntersectionObserver(entries => {
-        let n = 0;
-        entries.forEach(en => {
-          if (!en.isIntersecting) return;
-          en.target.style.setProperty('--d', n++);
-          en.target.classList.add('is-in');
-          io.unobserve(en.target);
-        });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
-      arriving.forEach(el => io.observe(el));
+      const bands = $$(bandSelectors);
+      bands.forEach(el => el.classList.add('scroll-band'));
+      const medias = $$(mediaSelectors);
+      medias.forEach(el => el.classList.add('scroll-media'));
 
       const cards = $$('.work__media img').map(img => ({ img, frame: img.parentElement }));
-      let heroGone = false;
 
       fx = {
         get lenis() { return lenis; },
         frame(y, vh, limit) {
-          // reads
+          // reads first (zero layout thrashing)
           const cardBoxes = cards.map(c => c.frame.getBoundingClientRect());
           const litBoxes = lit.map(p => p.getBoundingClientRect());
+          const titleBoxes = titles.map(h => h.getBoundingClientRect());
+          const bandBoxes = bands.map(el => el.getBoundingClientRect());
+          const mediaBoxes = medias.map(el => el.getBoundingClientRect());
+          const atBottom = y >= limit - 12;
 
           // The wall drifts a little as you read, and stops before its spare wood runs out.
           if (wall && wallDrift) {
             wall.style.setProperty('--wy', (-(y / limit) * Math.min(wallDrift * limit, 520)).toFixed(1) + 'px');
           }
-          // The name lifts away faster than the page and fades.
+
+          // Hero staggered scroll-out: name halves split horizontally, portrait wipes via shutter clip,
+          // and supporting copy recedes upward with charcoal softness.
           if (heroInner) {
-            if (y < heroH * 1.2) {
-              const t = clamp(y / (heroH * 0.75), 0, 1);
-              heroInner.style.transform = 'translate3d(0,' + (-y * heroDrift).toFixed(1) + 'px,0)';
-              heroInner.style.opacity = (1 - t).toFixed(3);
-              heroGone = false;
-            } else if (!heroGone) {
-              heroInner.style.opacity = '0';
-              heroGone = true;
-            }
+            const hx = computeHeroExit(y, heroH, heroDrift);
+            heroInner.style.setProperty('--hsx', hx.nameSplitX.toFixed(1) + 'px');
+            heroInner.style.setProperty('--hny', hx.nameLiftY.toFixed(1) + 'px');
+            heroInner.style.setProperty('--hns', hx.nameScale.toFixed(4));
+            heroInner.style.setProperty('--hnb', hx.nameBlur.toFixed(2) + 'px');
+            heroInner.style.setProperty('--hno', hx.nameOpacity.toFixed(3));
+
+            heroInner.style.setProperty('--hpy', hx.portraitLiftY.toFixed(1) + 'px');
+            heroInner.style.setProperty('--hpc', hx.portraitClipTop.toFixed(2) + '%');
+            heroInner.style.setProperty('--hps', hx.portraitScale.toFixed(4));
+            heroInner.style.setProperty('--hpb', hx.portraitBlur.toFixed(2) + 'px');
+            heroInner.style.setProperty('--hpo', hx.portraitOpacity.toFixed(3));
+
+            heroInner.style.setProperty('--hcy', hx.copyLiftY.toFixed(1) + 'px');
+            heroInner.style.setProperty('--hcb', hx.copyBlur.toFixed(2) + 'px');
+            heroInner.style.setProperty('--hco', hx.copyOpacity.toFixed(3));
           }
+
+          // Section headings: word curtain rises from baseline on entry and retracts upward on exit.
+          titles.forEach((h, i) => {
+            const r = titleBoxes[i];
+            const life = computeBandLifecycle(r.top, r.height, vh, {
+              enterStart: 0.96,
+              enterEnd: 0.64,
+              exitStart: 0.14,
+              exitEnd: -0.02,
+              forceEntered: atBottom && r.top < vh,
+            });
+            h.style.setProperty('--we', life.enter.toFixed(4));
+            h.style.setProperty('--wx', life.exit.toFixed(4));
+            h.style.setProperty('--wg', life.emberEdge.toFixed(3));
+          });
+
+          // Body blocks, work text, roles, skills, contact: directional clip-wipe + 3D tilt + blur settle.
+          bands.forEach((el, i) => {
+            const r = bandBoxes[i];
+            const life = computeBandLifecycle(r.top, r.height, vh, {
+              forceEntered: atBottom && r.top < vh,
+            });
+            el.style.setProperty('--sy', life.offsetY.toFixed(1) + 'px');
+            el.style.setProperty('--ss', life.scale.toFixed(4));
+            el.style.setProperty('--sr', life.tiltDeg.toFixed(2) + 'deg');
+            el.style.setProperty('--sb', life.blurPx.toFixed(2) + 'px');
+            el.style.setProperty('--sc-top', life.clipTop.toFixed(2) + '%');
+            el.style.setProperty('--sc-bot', life.clipBottom.toFixed(2) + '%');
+            el.style.setProperty('--sv', life.visibility.toFixed(3));
+            el.style.setProperty('--se', life.emberEdge.toFixed(3));
+          });
+
+          // Media containers glide smoothly without blurring the architecture diagrams.
+          medias.forEach((el, i) => {
+            const r = mediaBoxes[i];
+            const life = computeBandLifecycle(r.top, r.height, vh, {
+              enterStart: 0.98,
+              enterEnd: 0.72,
+              exitStart: 0.20,
+              exitEnd: -0.08,
+              maxEnterShift: 26,
+              maxExitShift: 20,
+              forceEntered: atBottom && r.top < vh,
+            });
+            el.style.setProperty('--mv', life.visibility.toFixed(3));
+            el.style.setProperty('--scroll-my', life.offsetY.toFixed(1) + 'px');
+            el.style.setProperty('--ms', (0.96 + 0.04 * life.visibility).toFixed(4));
+          });
+
           // Pictures slide slowly inside their frames.
           if (cardAmp) {
             cards.forEach((c, i) => {
@@ -345,10 +366,12 @@
               c.img.style.setProperty('--py', (-k * cardAmp * r.height).toFixed(1) + 'px');
             });
           }
-          // The bio lights up word by word as it climbs the screen.
+
+          // The bio lights up word by word as it climbs the screen, then dims as it leaves the top.
           lit.forEach((p, i) => {
             const r = litBoxes[i];
-            p.style.setProperty('--p', clamp((vh * 0.88 - r.top) / (vh * 0.43 + r.height), 0, 1).toFixed(4));
+            const ig = computeIgniteProgress(r.top, r.height, vh);
+            p.style.setProperty('--p', ig.combined.toFixed(4));
           });
         },
         stop,
@@ -378,6 +401,142 @@
   }
 
   function stopMotion() { if (fx) fx.stop(); }
+
+
+  /* 7b. Modern Python-inspired loading screen before redirect ------------------- */
+
+  function pageLoader() {
+    const el = $('[data-loader]');
+    if (!el) return;
+    const eyebrowEl = $('[data-loader-eyebrow]', el);
+    const titleEl = $('[data-loader-title]', el);
+    const statusEl = $('[data-loader-status]', el);
+    const cancelBtn = $('[data-loader-cancel]', el);
+
+    let inIframe = false;
+    try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
+
+    if (inIframe) {
+      $$('a[href^="https://github.com"]').forEach(a => {
+        a.setAttribute('target', '_blank');
+        a.setAttribute('rel', 'noopener noreferrer');
+      });
+    }
+
+    let navTimer = 0;
+    let slowTimer = 0;
+    let hideTimer = 0;
+    let hideAnimTimer = 0;
+    let active = false;
+
+    const clearTimers = () => {
+      clearTimeout(navTimer);
+      clearTimeout(slowTimer);
+      clearTimeout(hideTimer);
+      clearTimeout(hideAnimTimer);
+      navTimer = slowTimer = hideTimer = hideAnimTimer = 0;
+    };
+
+    const hide = (abortLoad = false) => {
+      clearTimers();
+      if (abortLoad) {
+        try { window.stop(); } catch (e) { /* ignore */ }
+      }
+      if (!active && el.hidden) return;
+      active = false;
+      el.classList.remove('is-open', 'is-slow', 'is-done');
+      hideAnimTimer = setTimeout(() => {
+        if (!active) el.hidden = true;
+      }, 240);
+    };
+
+    const show = info => {
+      clearTimers();
+      active = true;
+      if (eyebrowEl) eyebrowEl.textContent = info.eyebrow;
+      if (titleEl) titleEl.textContent = info.title;
+      if (statusEl) statusEl.textContent = info.status;
+      el.dataset.mode = info.mode;
+      el.classList.remove('is-slow', 'is-done');
+      el.hidden = false;
+      // Force layout before adding .is-open so the CSS entrance animates smoothly.
+      void el.offsetWidth;
+      el.classList.add('is-open');
+
+      if (info.slowHintMs > 0) {
+        slowTimer = setTimeout(() => {
+          if (!active) return;
+          el.classList.add('is-slow');
+          if (statusEl && info.slowStatus) statusEl.textContent = info.slowStatus;
+        }, info.slowHintMs);
+      }
+
+      if (info.autoHideMs > 0) {
+        hideTimer = setTimeout(() => {
+          if (!active) return;
+          el.classList.add('is-done');
+          if (statusEl && info.doneStatus) statusEl.textContent = info.doneStatus;
+          setTimeout(() => hide(false), 620);
+        }, info.autoHideMs);
+      }
+    };
+
+    document.addEventListener('click', e => {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (e.target.closest && e.target.closest('[data-loader]')) return;
+
+      const workCard = e.target.closest && e.target.closest('.work[data-project]');
+      const directAnchor = e.target.closest && e.target.closest('a[href]');
+      const a = directAnchor || (workCard ? $('.work__title a[href]', workCard) : null);
+      if (!a || (a.dataset && a.dataset.loaderSynthetic === '1')) return;
+
+      const projectId = (a.dataset && a.dataset.project) || (workCard && workCard.dataset && workCard.dataset.project) || '';
+
+      const info = classifyLink({
+        href: a.getAttribute('href') || '',
+        resolvedUrl: a.href,
+        origin: window.location.origin,
+        hasDownload: a.hasAttribute('download'),
+        projectId,
+        target: a.getAttribute('target') || '',
+        label: a.textContent || '',
+        inIframe,
+        isFa,
+      });
+      if (!info) return;
+
+      if (info.openInNewTab) {
+        a.setAttribute('target', '_blank');
+        a.setAttribute('rel', 'noopener noreferrer');
+        show(info);
+        if (directAnchor !== a) {
+          a.dataset.loaderSynthetic = '1';
+          a.click();
+          delete a.dataset.loaderSynthetic;
+        }
+        return;
+      }
+
+      if (info.mode === 'download') {
+        show(info);
+        return;
+      }
+
+      e.preventDefault();
+      show(info);
+      navTimer = setTimeout(() => {
+        window.location.assign(info.url);
+      }, info.delayMs);
+    });
+
+    if (cancelBtn) {
+      cancelBtn.addEventListener('click', () => hide(true));
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && active) hide(true);
+    });
+    window.addEventListener('pageshow', () => hide(false));
+  }
 
 
   /* 8. Menu and in-page links glide to their section ------------------------------ */
@@ -414,9 +573,9 @@
   wallReady();
   lamp();
   cardLight();
-  copyButton();
-  clockAndYear();
+  footerYear();
   pdfLinks();
+  pageLoader();
 
   window.addEventListener('scroll', wake, { passive: true });
   window.addEventListener('resize', () => { measure(); wake(); });
